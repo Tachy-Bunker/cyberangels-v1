@@ -28,7 +28,10 @@ try {
     $data=json_decode($raw,true);
     check(is_array($data));
     $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR'],$config['salt']);
-    if($action==='puzzle')puzzle($db,$data,$ip,$now,$config);
+    if($action==='puzzle'){
+        if(!($config['puzzle_enabled']??false))reply(['error'=>'Unknown action.'],404);
+        puzzle($db,$data,$ip,$now,$config);
+    }
     if($action==='chat'){
         if(!($config['chat']??false))reply(['error'=>'The radio desk is closed.'],503);
         if(($_SERVER['HTTP_SEC_FETCH_SITE']??'same-origin')==='cross-site') reply(['error'=>'Use the Hellnet terminal.'],403);

@@ -4,13 +4,10 @@
     "description": "The CyberAngels need bounty hunters. Find the four darksynth artists before the next Earthquake.",
     "close": "Close ×",
     "credits": "Credits",
-    "photo": "Photo evidence",
-    "play": "Play evidence",
+    "photo": "Evidence",
     "calendar": "ICS",
     "feed": "RSS",
     "files": "The fugitives",
-    "watch": "Intercept I · zombyKlr",
-    "tape": "Recovered tape · performance test",
     "previous": "← Prev",
     "next": "Next →",
     "photoAlt": "The four Dark Sinners at night",
@@ -20,7 +17,8 @@
     "charge": "Charge",
     "wanted": "At large",
     "error": "Signal lost. Try again later.",
-    "badge": "Hunter card"
+    "badge": "Hunter card",
+    "equipment": "CyberAngels equipment"
   },
   "poster": {
     "issuer": "CyberAngels",
@@ -41,18 +39,19 @@
     "action": "Earthquakes ↗"
   },
   "assets": {
-    "wide": "media/porch-wide.webp",
-    "tall": "media/porch-tall.webp",
+    "wide": "media/warrant-wide.webp",
+    "tall": "media/warrant-tall.webp",
     "group": "media/713.webp",
     "motion": "media/716.webp",
     "circle": "media/718.webp",
-    "film": "media/transmission.mp4",
     "authority": "brand/cyberangels.svg",
     "sinners": "brand/sinners.svg",
     "cinder": "brand/cinder.svg",
     "texture": "media/stone.webp",
     "grain": "media/grain.webp",
-    "sunset": "media/road.webp"
+    "sunset": "media/road.webp",
+    "minitel": "media/minitel.webp",
+    "receiver": "media/receiver.webp"
   },
   "radio": {
     "power": "Power",
@@ -63,8 +62,8 @@
     "file": "Open file",
     "chat": "Open chat",
     "off": "Off",
-    "sealed": "Recover all four signals.",
-    "fault": "Tape unavailable"
+    "fault": "Tape unavailable",
+    "receiver": "Hell Police radio"
   },
   "booking": {
     "label": "Investigation",
@@ -115,18 +114,18 @@
     "fonts": "Firebunker by Grander for Exomusica. VT323 by Peter Hull.",
     "original": "Original photographs",
     "privacy": "Messages are public for up to seven days. The browser remembers its assigned guest name using a cookie. We store a keyed network identifier for spam control. Registered accounts add a password hash and session cookie. Use /reset to erase a registered account and its posts. When you subscribe, we use your address for confirmation, story dispatches and Earthquake alerts. Unconfirmed subscriptions expire after two days. You can unsubscribe from any email. Keep personal information off the air.",
-    "scene": "The porch, street and towers are fictional surroundings made with ImageGen. The Dark Sinners in the road come from Karakht’s original group photograph, with its lighting and grain."
+    "scene": "ImageGen supplied the burning town and radio. The figures in the warrant and the Evidence prints come from Karakht’s original photographs."
   },
   "newsletter": {
-    "title": "Join the hunt",
+    "title": "Join the hunt!",
     "short": "Sightings newsletter",
-    "intro": "We’ll send you the case from the first tremor and the coordinates of upcoming Earthquakes.",
+    "intro": "Darksynth earthquakes will happen, and we need you there. Hunt the Dark Sinners down, for Hell's sake!",
     "label": "Email address",
     "placeholder": "you@example.com",
     "send": "Subscribe",
     "success": "Check your inbox for a confirmation link if you’re new to Hellnet.",
     "failure": "Signup is offline. Please try again later.",
-    "rss": "Follow via RSS"
+    "rss": "RSS"
   },
   "terminal": {
     "title": "Hell Police · Minitel",
@@ -159,7 +158,7 @@
     "deleted": "Account deleted. Use /signup to register again.",
     "bye": "Signed out. Use /login [nickname] [password].",
     "sent": "Transmitted.",
-    "help": "/next · /earthquakes · /music · /join · /case · /badge · /mute [nickname] · /unmute",
+    "help": "/next · /earthquakes · /music · /join · /badge · /mute [nickname] · /unmute",
     "guestHelp": "/signup [nickname] [password] or /login [nickname] [password] for a named account",
     "memberHelp": "/reset deletes your account and posts · /logout signs out",
     "complete": "Tab or Space",
@@ -175,7 +174,6 @@
     "earthquakes": "List all confirmed shows",
     "music": "Listen to the Dark Sinners",
     "join": "[lobby or music] · Change channel",
-    "case": "Decode the missing tape",
     "badge": "Make a bounty hunter card",
     "mute": "[nickname] · Hide messages on this device",
     "unmute": "Restore hidden messages",
@@ -183,20 +181,6 @@
     "?": "List available commands",
     "reset": "Permanently delete your account and messages",
     "logout": ""
-  },
-  "puzzle": {
-    "title": "Property room · DCLXVI",
-    "kicker": "Decrypt / High → Low",
-    "header": "The missing reel",
-    "instructions": "Read the four RX sentences from IV down to I. The Roman numeral after RX gives the starting letter. Count from I, skip spaces and punctuation, then take two letters.",
-    "field": "Eight-letter passphrase",
-    "action": "Decrypt",
-    "missing": "Signal missing. Tune in →",
-    "report": "Unsealed · Internal correspondence",
-    "heading": "For our eyes only",
-    "decode": "Decode the hidden tape →",
-    "unseal": "Unseal our report ↗",
-    "note": "Recruit, we counted the crowd twice. Everyone in the room was carrying one of our warrants. The four names on stage were the only names missing from the bounty roster. Stop printing the venue on the front."
   },
   "splash": [
     "Four fugitives. One bounty. Dead only.",
@@ -219,8 +203,7 @@
       "position": "46%",
       "portrait": "media/artist/zomby.webp",
       "clip": "media/artist/zomby.mp4",
-      "audio": "",
-      "trace": "Under review."
+      "audio": ""
     },
     {
       "id": "tachy",
@@ -232,8 +215,7 @@
       "position": "26%",
       "portrait": "media/artist/tachy.webp",
       "clip": "media/artist/tachy.mp4",
-      "audio": "",
-      "trace": "Return to the surface."
+      "audio": ""
     },
     {
       "id": "hysten",
@@ -245,8 +227,7 @@
       "position": "63%",
       "portrait": "media/artist/hysten.webp",
       "clip": "media/artist/hysten.mp4",
-      "audio": "",
-      "trace": "Suspect erased our tape."
+      "audio": ""
     },
     {
       "id": "dusk",
@@ -258,8 +239,7 @@
       "position": "39%",
       "portrait": "media/artist/dusk.webp",
       "clip": "media/artist/dusk.mp4",
-      "audio": "",
-      "trace": "All units, over."
+      "audio": ""
     }
   ]
 }
