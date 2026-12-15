@@ -1,0 +1,144 @@
+@font-face {
+  font-family: Fire;
+  src: url('Firebunker-Regular.ttf');
+}
+@font-face {
+  font-family: VT323;
+  font-weight: 100 900;
+  src: url('vt323.woff2');
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+  --red: #ff492b;
+  --bone: #f1e7cf;
+  --ink: #0c0b09;
+  --muted: #b3aaa0;
+  --line: #39342f;
+  background: var(--ink);
+  color: var(--bone);
+  font:
+    21px/1.22 VT323,
+    monospace;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+input,
+textarea,
+select {
+  background: #12110f;
+  border: 1px solid #554d43;
+  padding: 0.7rem;
+  max-width: 100%;
+  border-radius: 0;
+}
+input:focus,
+textarea:focus,
+select:focus,
+:focus-visible {
+  outline: 2px solid #ff886e;
+  outline-offset: 3px;
+}
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--red);
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+img,
+video {
+  max-width: 100%;
+}
+::selection {
+  background: var(--red);
+  color: #110f0b;
+}
+[hidden] {
+  display: none !important;
+}
+.mono,
+small,
+.btn {
+  font:
+    400 18px/1.1 VT323,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 21px;
+  border: 1px solid #796c59;
+  text-decoration: none;
+  color: var(--bone);
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border 0.16s;
+}
+.btn.primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #130e09;
+  font-weight: bold;
+}
+.btn:hover:not(:disabled) {
+  background: var(--bone);
+  color: #100f0c;
+  border-color: var(--bone);
+}
+.red {
+  color: var(--red);
+}
+dialog {
+  color: inherit;
+  background: #100f0d;
+  max-width: min(900px, 94vw);
+  max-height: 92dvh;
+  border: 1px solid #635548;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #050403e0;
+  backdrop-filter: blur(5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

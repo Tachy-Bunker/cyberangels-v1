@@ -1,0 +1,38 @@
+[
+  {
+    "id": "zomby",
+    "name": "zombyKlr",
+    "genres": "Darksynth / Bass music / Industrial",
+    "charge": "Disturbing the dead",
+    "bio": "We traced this signal to a cache of horror films, science fiction and rhythm games. Listen for the point where bass music collides with metal. Each track takes our patrol into a different world.",
+    "fr": "Nous avons retrouvé des films d’horreur, de la science-fiction et des jeux de rythme. Repérez la collision entre bass music et metal. Chaque morceau entraîne notre patrouille dans un autre monde.",
+    "position": "46%"
+  },
+  {
+    "id": "dusk",
+    "name": "DuskDriver.xo",
+    "genres": "Synthwave / Darksynth / DEVILSYNTH",
+    "charge": "Driving between eras",
+    "bio": "We have a silhouette, an engine from another era and a recording marked DEVILSYNTH. Raw electronics run under a cinematic score. We still have no destination.",
+    "fr": "Nous avons une silhouette, un moteur d’une autre époque et un enregistrement marqué DEVILSYNTH. Des sons bruts sur une musique de cinéma. Destination inconnue.",
+    "position": "39%"
+  },
+  {
+    "id": "hysten",
+    "name": "HYSTEN",
+    "genres": "Techno / Doom metal / Darkwave",
+    "charge": "Tampering with gravity",
+    "bio": "We found this star burned into a cathode-ray tube. The transmission swings from doom metal to weightless ambient electronics. No two witnesses agree on the story.",
+    "fr": "Nous avons trouvé cette étoile gravée dans un écran cathodique. Du doom metal aux textures de l’ambient, les témoins ne racontent jamais la même histoire.",
+    "position": "63%"
+  },
+  {
+    "id": "tachy",
+    "name": "Tachy Bunker",
+    "genres": "Aliencore / Psychedelic DnB / Microtonal techno",
+    "charge": "Summoning hostile lifeforms",
+    "bio": "Our analysts call it The Second Cosmocide. Microtonal beats and psychoacoustic illusions convince an entire room that dancing is essential to its survival.",
+    "fr": "Nos analystes appellent ça le Second Cosmocide. Rythmes microtonaux et illusions psychoacoustiques persuadent toute la salle que sa survie dépend de la danse.",
+    "position": "26%"
+  }
+]

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+tmp/
+ref-assets/
+.env*
+*.sqlite*
+*.log
+private/
+.DS_Store
+Thumbs.db
+*.hellnet
+
+hellnet-private/
+operator-keys.json
+config.php
+outbox/

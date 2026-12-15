@@ -1,0 +1,27 @@
+{
+  "name": "cyberangels-v1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/local.mjs",
+    "test": "npm run build && node tests/check.mjs",
+    "branch:hostinger": "node scripts/branch.mjs",
+    "format": "prettier --write \"apps/**/*.{css,js,json}\" \"tests/*.mjs\" \"scripts/*.mjs\""
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/departure-mono": "^5.2.2",
+    "@fontsource/share-tech-mono": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
+    "opentype.js": "^1.3.4",
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
