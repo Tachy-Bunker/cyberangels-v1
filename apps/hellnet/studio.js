@@ -1,3 +1,5 @@
+import { website, editWebsite } from './website.js'
+import { clipCopy } from '../site/config.js'
 import seal from '../../brand/cyberangels.svg'
 import { stock, page, resources, draw, render, download, release } from './art.js'
 import { create, validate, local, goodSize, id, phrases, teamFields } from './model.js'
@@ -139,6 +141,7 @@ const icons = {
   Newsletters: 'M2 5h20v14H2z M2 6l10 8L22 6',
   Timeline: 'M12 3a9 9 0 1 1-0.01 0M12 6v6l4 2',
   Bookings: 'M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M12 11v4',
+  Website: 'M2 3h20v18H2z M2 8h20 M6 13h8 M6 17h12',
   Radio: 'M2 5h20v13H9l-5 4v-4H2z M6 10h12 M6 14h6',
   Shows: 'M3 5h18v16H3z M3 10h18 M8 2v6 M16 2v6 M8 15h2 M14 15h2',
 }
@@ -149,6 +152,14 @@ const screens = {
   Timeline: timeline,
   Bookings: () => records('bookings'),
   Shows: () => records('shows'),
+  Website: () => {
+    desk(
+      'Website',
+      'Edit the public porch, notices, Minitel copy and media. Export site.json and the attached files when ready.',
+      website()
+    )
+    editWebsite(data, changed)
+  },
   Radio: radio,
 }
 function init() {
@@ -1065,7 +1076,7 @@ boot()
 function radio() {
   desk(
     'Radio desk',
-    'Review recent public transmissions. Flagged posts come first. Muting removes the post and pauses that sender and network for 24 hours.',
+    'Copy recent public transmissions. Operators can remove a transmission or pause posting for 24 hours.',
     team
       ? block(tabs(button('reloadRadio', 'Refresh')), '<div id="modQueue"></div>')
       : empty('Open the hosted studio to moderate the public channels.')
@@ -1079,22 +1090,14 @@ function radio() {
         .map(
           (m, i) =>
             '<div class="item">' +
-            small(
-              (m.flagged ? 'FLAGGED · ' : '') +
-                '#' +
-                m.room +
-                ' · ' +
-                new Date(m.stamp * 1000).toLocaleString()
-            ) +
+            small('#' + m.room + ' · ' + new Date(m.stamp * 1000).toLocaleString()) +
             '<strong>' +
             esc(m.alias) +
-            '#' +
-            esc(m.tag) +
             '</strong><p>' +
             esc(m.message) +
             '</p>' +
             tabs(
-              m.flagged ? button('clear' + i, 'Clear flag') : '',
+              button('copy' + i, 'Copy text'),
               button('delete' + i, 'Remove'),
               button('mute' + i, 'Mute 24 h', 'danger')
             ) +
@@ -1102,11 +1105,14 @@ function radio() {
         )
         .join('') || empty('No recent transmissions.')
     messages.forEach((m, i) => {
-      for (const action of ['clear', 'delete', 'mute']) {
+      click('copy' + i, async () => {
+        await clipCopy(m.message)
+        toast('Text copied.')
+      })
+      for (const action of ['delete', 'mute']) {
         if ($(action + i))
           click(action + i, () => {
             if (
-              action === 'clear' ||
               confirm(
                 action === 'mute' ? 'Remove this post and mute for 24 hours?' : 'Delete this public message?'
               )

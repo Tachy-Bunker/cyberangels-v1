@@ -2,7 +2,7 @@
 
 One private project for the public bounty hunt and the four artists’ working studio. The public website runs on conventional PHP hosting. Hellnet can run offline on Windows, from a portable HTML file or behind a hosted operator sign-in.
 
-Start with the [roadmap](docs/ROADMAP.md), [design principles](docs/DESIGN.md), [booking notes](docs/BOOKING.md), [source credits](docs/ASSETS.md) and [operating guide](docs/OPERATIONS.md). The [warrants](lore/warrants.md) and [story drafts](lore/dispatches.md) are English Markdown. They inform the project without creating any real gig or sending any mail.
+Start with the [roadmap](docs/ROADMAP.md), [design principles](docs/DESIGN.md), [booking notes](docs/BOOKING.md), [source credits](docs/ASSETS.md), [identity studies](docs/IDENTITY.md) and [operating guide](docs/OPERATIONS.md). The [warrants](lore/warrants.md) and [story drafts](lore/dispatches.md) are English Markdown. They inform the project without creating any real gig or sending any mail.
 
 ## Local build
 
@@ -22,7 +22,9 @@ Open [the local warrant](http://127.0.0.1:8787/) or [the operator desk](http://1
 | --- | --- |
 | dist/windows/CyberAngel Hellnet.exe | Unsigned Windows launcher with the offline studio embedded. It opens Edge in app mode or the default browser. |
 | dist/windows/Hellnet.html | Self-contained edition, no server needed. Local browser storage is specific to the device and profile. |
-| dist/public/index.html | The single public page. Files can be opened locally for the artwork, hunt and badge. Use PHP for chat, calendar, RSS, signup, schedules and the ARG reward. |
+| dist/public/index.html | One illustrated porch with wide and portrait plates. Use PHP for Minitel, calendar, RSS, signup, schedules and the ARG reward. |
+| apps/site/site.json | Current editorial site file. Hellnet exports this format, plus any attached assets when requested. |
+| apps/site/site.template.json | Complete editable website template, also downloadable in Hellnet. |
 | dist/hostinger.zip | Public deployment files only. Do not upload the source root. |
 | dist/type-proof.html | Historical comparison of the last four candidates, separate from the product. |
 | brand/ | Reusable two wordmarks, two symbols, headline texture and full road artwork. |

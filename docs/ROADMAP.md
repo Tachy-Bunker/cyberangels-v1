@@ -38,10 +38,21 @@ Updated 15 December 2026. One private source project, two release rhythms. The p
 
 - [x] One-page warrant, four radio channels, optional synthesized call signs, private alias badge and a separate ARG with a server-side media reward.
 - [x] ICS for confirmed shows and individual dates. RSS for approved public issues. Test calendar time conversion, privacy boundaries and the puzzle with local fixtures.
-- [x] Public text chat, case-insensitive nickname registration, immediate sign-in, /login, /help, /?, /logout, account deletion and immediate nickname reuse, topic rooms, flags, deletion, temporary muting, time limits and retention cleanup.
-- [x] Add /next, /shows, /gigs and /music for guests and signed-in recruits. Keep the music link editable from Hellnet.
+- [x] Public text chat, case-insensitive nickname registration, immediate sign-in, /login, /help, /?, /logout, account deletion and immediate nickname reuse, lobby and music, deletion, temporary muting, time limits and retention cleanup.
+- [x] Add /next, /earthquakes and /music for guests and signed-in recruits. Keep the music link editable from Hellnet.
 - [ ] Enter the collective listening link after release.
 - [ ] Approve the four fictional signal assignments, decide on the first private tape and assign chat moderation coverage before opening the room.
+
+### Porch revision
+
+- [x] Sketch the wide and portrait compositions. Keep the sketches in the design record. Build a stock-photo prototype. After reviewing it, switch the environment to two generated plates. Mask the original Karakht photo into both, matching the light and retaining the original grain.
+- [x] Move the desktop terminal below the poster. Keep the road and burning town open to the right, with the stairs off the deck and a short rail. Place the CRT, radio and papers on the vertical tabletop in portrait.
+- [x] Set warrant No. DCLXVI and a fictional bounty of DCLXVI Cinders. Add the minted flame, hunter card download, and booking and signup links.
+- [x] Add rotating dispatches, drag tuning, CRT portraits, thirty-message history and direct links. Remove public account tags and replace the report action with text copy. Assign Guest numbers on first post.
+- [x] Add the Website editor, full JSON template and attached media export.
+- [ ] Select the patrol concept and final four-artist mark from the identity studies.
+- [ ] Choose and clear the four tracks. Bind one per artist, test from the staging origin and review stream levels during a rehearsal.
+- [x] Shift the palette from orange to charcoal, bone and deep red. Angle both devices, rebuild the application and contact slips, and break up the button outlines.
 
 ### 03 · Working studio
 

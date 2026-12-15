@@ -10,7 +10,8 @@ if (!zip.file('hellnet/index.php') || !zip.file('index.html')) throw Error('Miss
 const root = new Map()
 for (const file of files) {
   if (
-    !/^(?:index\.html|(?:api|calendar|core|feed|radio|respond|setup|worker)\.php|hellnet\/index\.php|licenses\/(?:jszip|vt323)\.txt|brand\/(?:[a-z]+\.svg|ink\.png)|media\/(?:Firebunker-Regular\.ttf|(?:road|713|716|718)\.webp|transmission\.mp4|artist\/[a-z]+\.(?:webp|mp4)))$/.test(
+    file.name.includes('..') ||
+    !/^(?:index\.html|site\.json|(?:api|calendar|core|feed|radio|respond|setup|worker)\.php|hellnet\/index\.php|licenses\/(?:jszip|vt323|qrcode)\.txt|(?:brand|media)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:webp|png|jpe?g|svg|avif|ttf|mp4|webm|m4a|aac|opus|ogg))$/i.test(
       file.name
     )
   )

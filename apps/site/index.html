@@ -1,35 +1,64 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tales of the Dark Sinners — Hell’s Most Wanted | CyberAngels</title>
-<meta name="description" content="We are the CyberAngels, Hell’s police. Join the hunt for Tales of the Dark Sinners, four darksynth artists performing live.">
-<meta property="og:image" content="https://cyberangels.run/media/road.webp"><meta name="theme-color" content="#0c0b09">
-<link rel="alternate" type="application/rss+xml" title="Hellnet dispatches" href="feed.php"><link rel="alternate" type="text/calendar" title="Live shows" href="calendar.php"><link rel="icon" href="brand/cyberangels.svg"><style>/*STYLE*/</style></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>/*TITLE*/</title>
+  <meta name="description" content="/*DESCRIPTION*/">
+  <meta property="og:image" content="https://cyberangels.run/media/porch-wide.webp">
+  <meta name="theme-color" content="#170a06">
+  <link rel="alternate" type="application/rss+xml" href="feed.php">
+  <link rel="alternate" type="text/calendar" href="calendar.php">
+  <link rel="icon" href="brand/cyberangels.svg">
+  <style>/*STYLE*/</style>
+</head>
 <body>
-<header class="wrap"><div class="issuer"><img src="brand/cyberangels.svg" width="70" alt=""><div><img width="172" src="brand/authority.svg" alt="CyberAngels"><small>HELL POLICE</small></div></div>
-<nav class="mono" aria-label="Hell Police desk"><button id="sound" aria-label="Radio sound" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-10v12m4-8v4"/></svg><span>Sound off</span></button><button id="chat" aria-label="Hellnet chat"><span>&gt;_ </span>Chat</button><button id="sightings">Sightings</button><button id="booking" class="btn">Booking ↗</button></nav></header>
-<main>
-<section class="hero">
-<div class="landscape" id="landscape"><div id="signals"></div><span class="scan"></span></div>
-<div class="copy">
-<div class="eyebrow mono"><i></i>Bounty warrant <b>✦</b> No. 001<i></i></div>
-<h1><span class="sr">Tales of the Dark Sinners — Hell’s Most Wanted</span>
-<svg aria-hidden="true" viewBox="0 0 640 264" class="wanted"><text x="320" y="94" textLength="633" lengthAdjust="spacingAndGlyphs">HELL’S MOST</text><text x="320" y="248" textLength="642" lengthAdjust="spacingAndGlyphs" font-size="220">WANTED</text></svg>
-<img src="brand/tales.svg" class="act" alt=""></h1>
-<p>We are the CyberAngels, Hell’s police.<br>Four darksynth outlaws are at large.<br>Our orders are to bring them back <strong>dead.</strong></p>
-<div class="actions"><button id="join" class="btn primary">Join the hunt <span>↗</span></button><button id="watch" class="btn"><svg aria-hidden="true" width="12" height="13" viewBox="0 0 13 14"><path fill="currentColor" d="M1 0 13 7 1 14z"/></svg>Play evidence</button></div>
-</div>
-<button class="credit mono" id="evidence" aria-label="Open original group photographs">⊕ &nbsp; Photo evidence</button>
-</section>
-<section class="receiver wrap" aria-label="Hellnet radio receiver"><div class="tuner"><small><i></i> Hellnet receiver</small><span id="hint">Tune all four signals to unseal our report.</span></div>
-<div class="frequencies" id="files"></div>
-<button id="sealed" class="mono" aria-label="Sealed report, tune all four signals"><img width="32" src="brand/sinners.svg" alt=""><span id="count" aria-live="polite">0 / 4</span></button>
-</section></main>
-<footer class="wrap"><button id="nextAlert" class="mono" aria-label="Next Hellnet alert"><b>Alert ↻</b><span id="alertText" aria-live="polite">Four fugitives. One bounty. Dead only.</span></button><div class="footlinks mono"><a href="calendar.php" title="Show calendar">ICS</a><a href="feed.php" title="Newsletter feed">RSS</a><button id="credits">Credits +</button></div></footer>
-<dialog id="modal" aria-labelledby="modalName"><div class="modalHead mono"><span id="modalName"></span><button class="btn" id="close" aria-label="Close dialog">Close ×</button></div><div id="body"></div></dialog>
-<template id="recruit"><div class="read"><small class="red">Hell police / Recruitment</small><h2>Join the hunt</h2>
-<p>Recruit, we need eyes in the crowd. We’ll send you the case from the first tremor and the coordinates of upcoming live shows.</p>
-<form id="signup"><label for="email" class="mono">Email address</label><div class="row"><input autocomplete="email" required type="email" id="email" maxlength="254" placeholder="you@example.com"><button class="btn primary">Subscribe</button></div>
-<label class="consent"><input type="checkbox" required> I want Tales of the Dark Sinners story emails and show alerts. I can unsubscribe at any time.</label>
-<p><a href="feed.php">Follow the RSS feed</a> without signing up.</p><details><summary>How we use your email</summary><p>We use your address for confirmation, story chapters and show alerts. Our hosting and email providers process the messages. We record consent and delivery progress. Unconfirmed requests expire after 48 hours. Use the unsubscribe link to remove your subscription, or contact <a href="mailto:darksynth@cyberangels.run">darksynth@cyberangels.run</a> for access, correction or deletion.</p></details><p role="status" id="result"></p></form></div></template>
-<template id="promoters"><div class="read"><small class="red">Hell police / Venue liaison</small><h2>Book the Sinners</h2><p>Offer them a stage. We’ll handle the hunt.</p><p>Our files list <strong>Tales of the Dark Sinners</strong> as a live darksynth ensemble of four artists. Send your venue, city, proposed date and set length for availability and a technical rider.</p><a class="direct" href="mailto:darksynth@cyberangels.run?subject=Booking%20%E2%80%94%20Tales%20of%20the%20Dark%20Sinners&amp;body=Venue%20%2F%20city%3A%0ADate%20%2F%20local%20time%3A%0ASet%20length%3A%0AOffer%3A%0AContact%3A">darksynth@cyberangels.run ↗</a></div></template>
-<script>/*APP*/</script></body></html>
+  <main id="porch" tabindex="-1">
+    <section id="scene" aria-labelledby="porchTitle">
+      <img id="sceneArt" alt="" fetchpriority="high">
+      <canvas id="embers" aria-hidden="true"></canvas>
+      <h1 class="sr" id="porchTitle"></h1>
+      <a href="#earthquakes" class="object poster" id="sightings">
+        <span class="poster-top"><img data-asset="authority" alt=""><span data-copy="poster.authority"></span></span>
+        <span class="poster-kicker" data-copy="poster.line"></span>
+        <strong class="wanted" data-copy="poster.headline"></strong>
+        <span class="act"><span data-copy="poster.top"></span><span data-copy="poster.bottom"></span></span>
+        <span class="coin"><img data-asset="cinder" alt=""><strong data-copy="poster.price"></strong> <b data-copy="poster.coin"></b></span>
+        <span class="poster-stamp"><span data-copy="poster.terms"></span><img data-asset="cinder" alt=""><span><span data-copy="card.document"></span> <span data-copy="poster.number"></span></span></span>
+        <span class="object-label"><i></i><span data-copy="poster.action"></span></span>
+      </a>
+      <a href="#files" id="filesLink" class="object pin file-pin"><i></i><span data-copy="page.files"></span></a>
+      <a href="#evidence" id="evidence" class="object pin photo-pin"><i></i><span data-copy="page.photo"></span></a>
+      <a href="#tape" id="watch" class="object pin tape-pin"><i></i><span data-copy="page.play"></span></a>
+      <div id="tube" class="object tube">
+        <img id="signalPortrait" alt="" hidden>
+        <div id="snow" aria-hidden="true"></div>
+        <div id="tubeText"><strong data-copy="terminal.title"></strong><p id="miniAlert"></p><div id="miniChat"></div></div>
+        <a id="openSignal" class="pin" href="#signal/I" hidden><i></i><span data-copy="radio.file"></span></a>
+      </div>
+      <a href="#chat/lobby" id="chat" class="object keyboard">
+        <span class="object-label"><i></i><span data-copy="radio.chat"></span></span>
+      </a>
+      <div class="object tuner">
+        <div class="dial-label"><b id="stationName" aria-live="polite"></b><span data-copy="radio.tune"></span></div>
+        <input id="tuner" type="range" min="0" max="300" step="1" value="0">
+      </div>
+      <button id="power" class="object power" aria-pressed="false"><i></i><span data-copy="radio.power"></span></button>
+      <div class="object volume"><label for="volume"><i></i><span data-copy="radio.volume"></span></label><input id="volume" type="range" min="0" max="100" value="100"></div>
+      <a href="#badge" id="application" class="object paper application"><span data-copy="card.app"></span><strong data-copy="card.draft"></strong><span class="object-label"><i></i><span data-copy="page.badge"></span></span></a>
+      <div class="object paper contact"><span data-copy="booking.label"></span><a href="#booking" id="booking"><strong data-copy="booking.contact"></strong></a><a id="contactEmail" class="object-label"><i></i><span data-copy="booking.email"></span></a></div>
+      <a href="#case" class="object pin badge-pin"><img data-asset="authority" alt=""><i></i><span data-copy="puzzle.header"></span></a>
+    </section>
+  </main>
+  <footer>
+    <a href="calendar.php" data-copy="page.calendar"></a>
+    <a href="feed.php" data-copy="page.feed"></a>
+    <a href="#credits" data-copy="page.credits"></a>
+  </footer>
+  <dialog id="modal" aria-labelledby="modalName">
+    <div class="modalHead"><span id="modalName"></span><button class="btn" id="close" data-copy="page.close"></button></div>
+    <div id="body"></div>
+  </dialog>
+  <script>/*APP*/</script>
+</body>
+</html>

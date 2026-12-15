@@ -1,21 +1,26 @@
-const $ = (id) => document.getElementById(id)
-const channels = ['lobby', 'music', 'shows', 'theories']
-const prompts = [
-  'Tell us what brought you to Hellnet.',
-  'Trade darksynth finds. Paste an HTTPS music link.',
-  'File a report from the last show.',
-  'Compare clues. Leave the final passphrase off the air.',
+import { $, clipCopy, config, copy, h, roman, send, shows, stamp, words } from './config.js'
+import { newsletter } from './newsletter.js'
+
+const channels = ['lobby', 'music']
+const commands = [
+  '/next',
+  '/earthquakes',
+  '/music',
+  '/join',
+  '/case',
+  '/badge',
+  '/help',
+  '/?',
+  '/mute',
+  '/unmute',
 ]
-async function send(action, payload, media = false) {
-  if (location.protocol === 'file:') throw Error('Offline archive. Start the PHP edition to connect.')
-  const r = await fetch('api.php?action=' + action, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  if (!r.ok) throw Error((await r.json()).error || 'Transmission failed.')
-  return media ? r.blob() : r.json()
-}
+const guests = ['/signup', '/login']
+const recruits = ['/reset', '/logout']
+const canonical = new Map([
+  ['/nextshow', '/next'],
+  ['/nextgig', '/next'],
+])
+
 function appendMusic(text, target) {
   for (const part of text.split(/(https:\/\/[^\s<>"']+)/gi)) {
     let link
@@ -34,365 +39,417 @@ function appendMusic(text, target) {
     target.append(link || document.createTextNode(part))
   }
 }
-function storage(key, initial) {
+
+function readMuted() {
   try {
-    const v = localStorage.getItem('hellnet.' + key) || initial
-    localStorage.setItem('hellnet.' + key, v)
-    return v
+    return new Set(JSON.parse(localStorage.getItem('hellnet.mutedNames') || '[]'))
   } catch {
-    return initial
+    return new Set()
   }
 }
-export function terminal(show, tuned, unlock) {
-  let room = 'lobby',
-    timer,
-    asset,
-    run = 0
-  function reset() {
-    run++
-    clearInterval(timer)
-    if (asset) {
-      URL.revokeObjectURL(asset)
-      asset = null
-    }
-  }
-  $('modal').addEventListener('close', reset)
-  function puzzle() {
-    reset()
-    const active = run
-    show(
-      'Property room / Tape 00',
-      '<div class="read terminal"><small>DECRYPT / HIGH → LOW</small><h2>The missing reel</h2><p>We logged a sentence on every artist’s CRT file. Read the frequencies from highest to lowest. In each RX sentence, the digit after the decimal tells you where to start. Count letters from 1, skip spaces and punctuation, and take two letters.</p><div id="traces"></div><form id="decode"><label for="answer">Eight-letter passphrase</label><div class="row"><input id="answer" required maxlength="40" autocomplete="off" spellcheck="false"><button class="btn primary">Decrypt</button></div></form><p id="verdict" role="status"></p><div id="reward"></div></div>'
-    )
-    for (const i of [3, 2, 1, 0]) {
-      const row = document.createElement('button')
-      row.className = 'trace'
-      row.textContent = tuned.has(i)
-        ? $('files').children[i].dataset.clue
-        : '0' + (i + 1) + ' / Signal missing. Tune in →'
-      row.onclick = () => $('files').children[i].click()
-      $('traces').append(row)
-    }
-    $('decode').onsubmit = async (e) => {
-      e.preventDefault()
-      const answer = $('answer').value
-      const verdict = $('verdict'),
-        reward = $('reward'),
-        form = e.target
-      form.querySelector('button').disabled = true
-      try {
-        const info = await send('puzzle', { answer })
-        if (active !== run) return
-        verdict.textContent = info.title
-        form.hidden = true
-        const p = document.createElement('p')
-        p.textContent = info.note
-        reward.append(p)
-        if (info.media) {
-          const blob = await send('puzzle', { answer, media: true }, true)
-          if (active !== run) return
-          const player = document.createElement(blob.type.startsWith('audio/') ? 'audio' : 'video')
-          asset = URL.createObjectURL(blob)
-          player.controls = true
-          player.playsInline = true
-          player.src = asset
-          player.className = 'film'
-          reward.append(player)
-        }
-        reward.scrollIntoView({ block: 'nearest' })
-      } catch (err) {
-        verdict.textContent = err.message
-        form.querySelector('button').disabled = false
-      }
-    }
-  }
-  $('chat').onclick = () => {
-    reset()
-    const active = run
-    show(
-      'Hell Police · Public radio',
-      '<div class="terminal chatdesk"><div class="rooms" id="rooms"></div><div class="statusline"><span id="prompt"></span><button id="decrypt">/case ↗</button></div><div id="log" tabindex="0" role="log" aria-label="Recent messages"></div><div id="radioStatus" role="status"></div><form id="say" autocomplete="off"><label><span id="sender">Guest &gt;</span><input id="line" aria-label="Radio message or command" required maxlength="420" placeholder="/signup [nickname] [password]" spellcheck="false" autocapitalize="off" autocomplete="off"></label><button class="btn primary">Send</button></form><details><summary>Radio rules & privacy</summary><p>Public messages last up to seven days. Register a unique nickname with /signup. Use /login to return. Your nickname is public. Keep personal information off the air. No harassment, spam or real-world tracking. Share music links you trust. Use ! to flag a message for the four moderators.</p><p>We keep a password hash, an account tag and a 30-day session cookie. We use a keyed network identifier for moderation. /reset removes your account and posts. A moderator can erase a post or pause posting for 24 hours. /mute hides a callsign tag on this device.</p></details></div>'
-    )
-    const log = $('log'),
-      status = $('radioStatus'),
-      msg = $('line')
-    const muted = new Set(storage('muted', '').split(',').filter(Boolean))
 
-    let signature = '',
-      request = 0,
-      applied = 0
-    function update(rows) {
-      const ids = rows.map((r) => r.id).join(',')
-      if (ids === signature && log.childElementCount) return
-      const follow = !log.childElementCount || log.scrollHeight - log.scrollTop - log.clientHeight < 48
-      const old = log.scrollTop
-      signature = ids
-      log.replaceChildren()
-      for (const row of rows) {
-        if (muted.has(row.tag)) continue
-        const p = document.createElement('p'),
-          who = document.createElement('b'),
-          flag = document.createElement('button')
-        who.textContent =
-          '[' +
-          new Date(row.stamp * 1000).toLocaleTimeString([], {
-            hour12: false,
-            hour: '2-digit',
-            minute: '2-digit',
-          }) +
-          '] ' +
-          row.alias +
-          '#' +
-          row.tag +
-          ' > '
-        flag.className = 'flag'
-        flag.textContent = '!'
-        flag.setAttribute('aria-label', 'Report message from ' + row.alias)
-        flag.onclick = async () => {
-          if (!confirm('Flag this transmission for moderator review?')) return
-          try {
-            await send('chat', { cmd: 'flag', id: row.id, room })
-            status.textContent = 'Report received.'
-          } catch (e) {
-            status.textContent = e.message
-          }
-        }
-        p.append(flag, who)
-        appendMusic(row.message, p)
-        log.append(p)
-      }
-      if (!log.childElementCount) log.textContent = '[DISPATCH] Channel clear. You have the floor.'
-      log.scrollTop = follow ? log.scrollHeight : old
-    }
-    async function refresh(payload = {}) {
-      const channel = room,
-        n = ++request
-      try {
-        const { messages, nickname: who } = await send('chat', { room, ...payload })
-        if (active === run && room === channel && applied < n) {
-          applied = n
-          if (who !== nickname) {
-            identify(who)
-            status.textContent = who ? 'Type /help or /? for commands.' : help()
-          }
-          update(messages)
-          if (status.dataset.offline === 'yes') {
-            status.textContent = 'Connected.'
-            delete status.dataset.offline
-          }
-        }
-        return true
-      } catch (err) {
-        status.textContent = err.message
-        if (!payload.cmd) status.dataset.offline = 'yes'
-        return false
-      }
-    }
-    function tune(name) {
-      room = name
-      log.replaceChildren()
-      signature = ''
-      $('prompt').textContent = prompts[channels.indexOf(name)]
-      for (const el of $('rooms').children)
-        el.setAttribute('aria-pressed', String(el.textContent === '#' + room))
-      status.textContent = nickname
-        ? 'Type /help or /? for commands.'
-        : 'Returning? /login [nickname] [password] · /help'
-      refresh()
-    }
-    for (const name of channels) {
-      const b = document.createElement('button')
-      b.textContent = '#' + name
-      b.onclick = () => tune(name)
-      $('rooms').append(b)
-    }
-    $('decrypt').onclick = puzzle
-    let nickname = null,
-      credentials = null,
-      busy = false
-    const form = $('say'),
-      sender = $('sender'),
-      submit = form.querySelector('button')
-    function identify(name) {
-      nickname = name || null
-      if (credentials) return
-      sender.textContent = nickname ? nickname + ' >' : 'Guest >'
-      msg.placeholder = nickname ? 'Message or /help' : '/signup [nickname] [password]'
-      msg.type = 'text'
-      msg.autocomplete = 'off'
-    }
-    const help = () =>
-      '/next · /shows or /gigs · /music · ' +
-      (nickname
-        ? '/reset deletes your account and posts · /logout signs out · /join music · /case · /badge · /mute tag · /unmute'
-        : '/signup [nickname] [password] or /login [nickname] [password] · A–Z, 0–9, - or _ · 2–20 characters · password 8–72 bytes')
-    async function dispatch(cmd) {
-      status.textContent = 'Checking the public desk…'
-      const link = (row, url, title) => {
-        const a = document.createElement('a')
-        a.href = url
-        a.textContent = title
-        a.target = '_blank'
-        a.rel = 'noopener noreferrer'
-        row.append(' · ', a)
-      }
-      try {
-        if (location.protocol === 'file:') throw Error()
-        const response = await fetch('api.php?action=shows')
-        if (!response.ok) throw Error()
-        const { shows, musicUrl } = await response.json()
-        if (cmd === '/music') {
-          status.textContent = musicUrl
-            ? '[DISPATCH] Recovered recordings'
-            : '[DISPATCH] Our music link has not been released yet.'
-          if (musicUrl?.startsWith('https://'))
-            link(status, musicUrl, 'Listen to Tales of the Dark Sinners ↗')
-          return
-        }
-        const next = ['/next', '/nextgig', '/nextshow', '/gig', '/show'].includes(cmd)
-        const list = next ? shows.filter((s) => s.stamp * 1000 >= Date.now()).slice(0, 1) : shows
-        status.textContent = list.length
-          ? next
-            ? '[DISPATCH] Next show'
-            : '[DISPATCH] Confirmed shows'
-          : '[DISPATCH] No upcoming shows confirmed.'
-        for (const s of list) {
-          const row = document.createElement('div')
-          row.textContent =
-            s.when.replace('T', ' ') + ' · ' + s.city + ' / ' + s.venue + (next ? ' · ' + s.zone : '')
-          if (s.url.startsWith('https://')) link(row, s.url, 'Tickets')
-          link(row, 'calendar.php?id=' + encodeURIComponent(s.uid), 'ICS')
-          status.append(row)
-        }
-        if (list.length > 1) link(status, 'calendar.php', 'Full calendar')
-      } catch {
-        status.textContent = '[DISPATCH] Public desk offline. Try again later.'
-      }
-    }
-    function cancel() {
-      const prev = credentials
-      credentials = null
-      msg.value = ''
-      identify(nickname)
-      submit.textContent = 'Send'
-      return prev
-    }
-    function parse() {
-      if (credentials) return
-      const match = msg.value.match(/^\s*\/(signup|login)\s+(\S+)\s+(.*)$/i)
-      if (!match) return
-      const [_, cmd, name, password] = match
-      credentials = { cmd: cmd.toLowerCase(), nickname: name }
-      msg.type = 'password'
-      msg.autocomplete = credentials.cmd === 'signup' ? 'new-password' : 'current-password'
-      msg.value = password
-      msg.placeholder = 'Password'
-      sender.textContent = '/' + credentials.cmd + ' ' + name + ' >'
-      status.textContent = 'Password masked · 8–72 bytes · Esc to cancel'
-      submit.textContent = credentials.cmd === 'signup' ? 'Sign up' : 'Log in'
-    }
-    msg.addEventListener('input', parse)
-    msg.addEventListener('keydown', (e) => {
-      if (!credentials) return
-      if (e.key === 'Escape' || (!msg.value && e.key === 'Backspace')) {
-        e.preventDefault()
-        e.stopPropagation()
-        const previous = cancel()
-        if (e.key === 'Backspace') msg.value = '/' + previous.cmd + ' ' + previous.nickname
-        status.textContent = help()
-      }
-    })
-    identify(null)
-    async function command(payload, success) {
-      busy = true
-      msg.disabled = true
-      submit.disabled = true
-      try {
-        const ok = await refresh(payload)
-        if (ok) {
-          msg.value = ''
-          status.textContent = success || 'Connected as ' + nickname + '. Type /help or /?.'
-        }
-      } finally {
-        busy = false
-        msg.disabled = false
-        submit.disabled = false
-        msg.focus()
-      }
-    }
-    form.noValidate = true
-    form.onsubmit = async (e) => {
-      e.preventDefault()
-      if (busy) return
-      parse()
-      if (credentials) {
-        const password = msg.value
-        const auth = cancel()
-        if (nickname) {
-          status.textContent = 'Already connected. Use /logout first.'
-          return
-        }
-        return command({ ...auth, password })
-      }
-      const line = msg.value.trim()
-      if (!line) return
-      if (line.startsWith('/')) {
-        const [cmd, arg] = line.toLowerCase().split(/\s+/)
-        msg.value = ''
-        if (['/next', '/nextshow', '/nextgig', '/gig', '/show', '/shows', '/gigs', '/music'].includes(cmd))
-          return dispatch(cmd)
-        if (cmd === '/case') return puzzle()
-        if (cmd === '/badge')
-          return tuned.size === 4
-            ? (reset(), unlock())
-            : (status.textContent = 'Collect all four signals first.')
-        if (cmd === '/join' && channels.includes(arg?.replace('#', ''))) return tune(arg.replace('#', ''))
-        if (cmd === '/reset' && nickname) {
-          if (
-            !confirm(
-              'Delete ' +
-                nickname +
-                ', its chat history and all active sessions? You can register that nickname again immediately.'
-            )
-          )
-            return
-          return command(
-            { cmd: 'reset', confirm: nickname },
-            'Account deleted. Use /signup to register again.'
-          )
-        }
-        if (cmd === '/logout' && nickname)
-          return command({ cmd: 'logout' }, 'Signed out. Use /login [nickname] [password].')
-        if (cmd === '/mute' && /^[a-f0-9]{8}$/i.test(arg)) {
-          muted.add(arg.toLowerCase())
-          signature = ''
-          try {
-            localStorage.setItem('hellnet.muted', [...muted].join(','))
-          } catch {}
-          return refresh()
-        }
-        if (cmd === '/unmute') {
-          muted.clear()
-          signature = ''
-          try {
-            localStorage.removeItem('hellnet.muted')
-          } catch {}
-          return refresh()
-        }
-        status.textContent = help()
-        return
-      }
-      if (!nickname) {
-        msg.value = ''
-        status.textContent = help()
-        return
-      }
-      return command({ cmd: 'say', message: line }, 'Transmitted.')
-    }
-    tune(room)
-    timer = setInterval(() => {
-      if (!busy && !document.hidden && active === run) refresh()
-    }, 5500)
+export function terminal({ show, room, focus, active }) {
+  room = channels.includes(room) ? room : 'lobby'
+  show(
+    copy('terminal.title'),
+    `<div class="terminal chatdesk">
+    <div class="rooms">${channels
+      .map(
+        (name) =>
+          '<a href="#chat/' +
+          name +
+          '" aria-current="' +
+          (room === name ? 'true' : 'false') +
+          '">#' +
+          name +
+          '</a>'
+      )
+      .join('')}
+      <a class="decrypt" href="#case">/case ↗</a></div>
+    <div class="log-wrap"><div id="log" tabindex="0" role="log" aria-label="${h('terminal.messages')}"></div></div>
+    <div id="radioStatus" role="status"></div>
+    <div class="hint"><p id="prompt"></p><button id="completion" type="button" hidden></button></div>
+    <form id="say" autocomplete="off" novalidate>
+      <label><span id="sender"></span><input id="line" aria-label="${h('terminal.composer')}" maxlength="420" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <button class="btn primary">${h('terminal.send')}</button>
+    </form>
+    <div id="radioNewsletter"></div>
+  </div>`
+  )
+  newsletter($('radioNewsletter'), true)
+  const log = $('log'),
+    status = $('radioStatus'),
+    input = $('line'),
+    prompt = $('prompt')
+  const complete = $('completion'),
+    sender = $('sender'),
+    form = $('say')
+  const submit = form.querySelector('button')
+  const muted = readMuted()
+  let rows = [],
+    nickname = null,
+    guest = null,
+    credentials = null,
+    loading = false
+  let older = false,
+    newer = false,
+    initialized = false,
+    busy = false,
+    prediction = '',
+    disposed = false
+  let focusId = focus && /^\d+$/.test(focus) ? Number(focus) : 0
+  let initialFocus = focusId
+
+  const help = () =>
+    copy('terminal.help') + ' · ' + copy(nickname ? 'terminal.memberHelp' : 'terminal.guestHelp')
+  function identify(name) {
+    nickname = name || null
+    if (credentials) return
+    sender.textContent = (nickname || guest || copy('terminal.guest')) + ' >'
+    input.type = 'text'
+    input.autocomplete = 'off'
+    input.placeholder = copy(nickname ? 'terminal.logged' : 'terminal.signup')
   }
-  return puzzle
+  function applyMute() {
+    try {
+      localStorage.setItem('hellnet.mutedNames', JSON.stringify([...muted]))
+    } catch {}
+    render('stay')
+  }
+  function preview() {
+    const mini = $('miniChat')
+    mini.replaceChildren()
+    const lines = rows.filter((m) => !muted.has(m.alias.toLowerCase())).slice(-3)
+    for (const row of lines) {
+      const line = document.createElement('div')
+      line.textContent = row.alias + '> ' + row.message
+      mini.append(line)
+    }
+    $('chat').href = '#chat/' + room
+  }
+  function addRow(row) {
+    const message = document.createElement('p'),
+      name = document.createElement('b')
+    const anchor = document.createElement('a'),
+      cp = document.createElement('button')
+    const tools = document.createElement('span')
+    message.id = 'message-' + row.id
+    if (row.id === focusId) message.className = 'linked'
+    name.textContent = '[' + stamp(row.stamp) + '] ' + row.alias + ' > '
+    anchor.className = 'message-link'
+    anchor.href = '#chat/' + room + '/' + row.id
+    anchor.textContent = '↗'
+    anchor.setAttribute('aria-label', copy('terminal.link'))
+    anchor.title = copy('terminal.link')
+    cp.type = 'button'
+    cp.textContent = '⎘'
+    cp.setAttribute('aria-label', copy('terminal.copy'))
+    cp.title = copy('terminal.copy')
+    cp.onclick = () =>
+      clipCopy(row.message)
+        .then(() => {
+          status.textContent = copy('terminal.copied')
+        })
+        .catch(() => {
+          status.textContent = copy('terminal.copyError')
+        })
+    tools.className = 'message-tools'
+    tools.append(cp, anchor)
+    message.append(tools, name)
+    appendMusic(row.message, message)
+    log.append(message)
+  }
+  function pagination(key, mode) {
+    const button = document.createElement('button')
+    button.className = 'page-chat'
+    button.textContent = copy(key)
+    button.onclick = () => read(mode)
+    log.append(button)
+  }
+  function render(mode) {
+    const atBottom = log.scrollHeight - log.clientHeight - log.scrollTop < 35
+    const old = log.scrollTop
+    const reference = [...log.querySelectorAll('p[id]')].find(
+      (item) => item.offsetTop + item.offsetHeight >= old
+    )
+    const offset = reference ? reference.offsetTop - old : 0
+    log.replaceChildren()
+    if (older) pagination('terminal.older', 'before')
+    const allowed = rows.filter((r) => !muted.has(r.alias.toLowerCase()))
+    for (const entry of allowed) addRow(entry)
+    if (!allowed.length) {
+      const empty = document.createElement('p')
+      empty.textContent = copy('terminal.prefix') + ' ' + copy('terminal.empty')
+      log.append(empty)
+    }
+    if (newer) pagination('terminal.newer', 'after')
+    if (mode === 'focus' && $('message-' + focusId)) {
+      const target = $('message-' + focusId)
+      log.scrollTop = target.offsetTop - log.clientHeight / 3
+    } else if (mode === 'latest' || (mode === 'poll' && atBottom)) log.scrollTop = log.scrollHeight
+    else if (reference && $(reference.id)) log.scrollTop = $(reference.id).offsetTop - offset
+    else log.scrollTop = old
+    preview()
+  }
+  function merge(group) {
+    rows = [...new Map([...rows, ...group].map((row) => [row.id, row])).values()].sort((a, b) => a.id - b.id)
+  }
+  async function read(mode = 'poll') {
+    if (loading || busy || disposed) return
+    loading = true
+    try {
+      const query = { room }
+      if (mode === 'before' && rows.length) query.before = rows[0].id
+      if (mode === 'after' && rows.length) query.after = rows.at(-1).id
+      if (mode === 'focus') query.focus = focusId
+      const result = await send('chat', query)
+      if (!active() || busy) return
+      const authenticated = nickname !== result.nickname
+      guest = result.guest || null
+      identify(result.nickname)
+      if (mode === 'before') {
+        older = result.older
+        merge(result.messages)
+      } else if (mode === 'after') {
+        newer = result.newer
+        merge(result.messages)
+      } else if (mode === 'poll' && rows.length) {
+        const recent = result.messages
+        // Reconcile edits in the current window without discarding earlier pages.
+        const first = recent[0]?.id ?? 0
+        if (!result.older || first <= (rows.at(-1)?.id ?? 0)) {
+          rows = result.older ? rows.filter((r) => r.id < first) : []
+          merge(recent)
+          older = rows.length && rows[0].id < first ? older : result.older
+        } else {
+          newer = true
+        }
+      } else {
+        older = result.older
+        newer = result.newer
+        rows = result.messages
+      }
+      initialized = true
+      if (mode === 'focus' && !result.found) {
+        initialFocus = 0
+        focusId = 0
+        status.textContent = copy('terminal.expired')
+      } else if (status.dataset.offline || authenticated) {
+        status.textContent = copy(nickname ? 'terminal.prompt' : 'terminal.returning')
+      }
+      delete status.dataset.offline
+      render(mode)
+    } catch (error) {
+      if (active()) {
+        status.textContent = error.message
+        status.dataset.offline = 'yes'
+      }
+    } finally {
+      loading = false
+    }
+  }
+  log.addEventListener(
+    'scroll',
+    () => {
+      if (older && !loading && log.scrollTop <= 6) read('before')
+    },
+    { passive: true }
+  )
+  function hint() {
+    prediction = ''
+    complete.hidden = true
+    if (credentials) {
+      prompt.textContent = copy('terminal.masked')
+      return
+    }
+    const match = input.value.toLowerCase().match(/^\/[^\s]*/)
+    const plain = copy('terminal.' + room)
+    if (!match) {
+      prompt.textContent = plain
+      return
+    }
+    const options = [...(nickname ? recruits : guests), ...commands]
+    const typed = match[0]
+    const suggestion = options.includes(typed) ? typed : options.find((cmd) => cmd.startsWith(typed))
+    if (!suggestion) {
+      prompt.textContent = plain
+      return
+    }
+    const desc = config.hints[suggestion.slice(1)]
+    prompt.textContent = desc ? suggestion + ' · ' + desc : plain
+    if (suggestion !== typed && !/\s/.test(input.value)) {
+      prediction = suggestion
+      complete.textContent = suggestion + ' · ' + copy('terminal.complete')
+      complete.hidden = false
+    }
+  }
+  function parse() {
+    if (!credentials) {
+      const match = input.value.match(/^\s*\/(signup|login)\s+(\S+)\s+(.*)$/i)
+      if (match) {
+        const [, cmd, name, password] = match
+        credentials = { cmd: cmd.toLowerCase(), nickname: name }
+        input.type = 'password'
+        input.autocomplete = credentials.cmd === 'signup' ? 'new-password' : 'current-password'
+        input.value = password
+        input.placeholder = copy('terminal.password')
+        sender.textContent = '/' + credentials.cmd + ' ' + name + ' >'
+        submit.textContent = copy(credentials.cmd === 'signup' ? 'terminal.create' : 'terminal.login')
+      }
+    }
+    hint()
+  }
+  function cancel() {
+    const previous = credentials
+    credentials = null
+    input.value = ''
+    identify(nickname)
+    submit.textContent = copy('terminal.send')
+    hint()
+    return previous
+  }
+  function fillSuggestion() {
+    input.value = prediction + ' '
+    input.focus()
+    hint()
+  }
+  complete.onclick = fillSuggestion
+  input.addEventListener('input', parse)
+  input.addEventListener('keydown', (event) => {
+    if (prediction && !event.shiftKey && (event.key === 'Tab' || event.key === ' ')) {
+      event.preventDefault()
+      fillSuggestion()
+    } else if (credentials && (event.key === 'Escape' || (!input.value && event.key === 'Backspace'))) {
+      event.preventDefault()
+      event.stopPropagation()
+      const previous = cancel()
+      if (event.key === 'Backspace') input.value = '/' + previous.cmd + ' ' + previous.nickname
+      hint()
+    }
+  })
+  async function command(payload, text) {
+    if (busy) return
+    busy = true
+    submit.disabled = true
+    input.disabled = true
+    try {
+      const result = await send('chat', { ...payload, room })
+      if (!active()) return
+      guest = result.guest || null
+      identify(result.nickname)
+      initialFocus = 0
+      focusId = 0
+      rows = result.messages
+      older = result.older
+      newer = false
+      render('latest')
+      status.textContent = text || words('terminal.success', { name: nickname })
+    } catch (error) {
+      if (active()) status.textContent = error.message
+    } finally {
+      submit.disabled = false
+      input.disabled = false
+      busy = false
+      if (active()) input.focus()
+    }
+  }
+  async function dispatch(cmd) {
+    status.textContent = copy('sightings.checking')
+    const label = (key) => copy('terminal.prefix') + ' ' + copy(key)
+    const link = (parent, href, key) => {
+      const a = document.createElement('a')
+      a.href = href
+      a.rel = 'noopener noreferrer'
+      a.target = '_blank'
+      a.textContent = copy(key)
+      parent.append(' · ', a)
+    }
+    try {
+      const data = await shows()
+      if (cmd === '/music') {
+        status.textContent = label(data.musicUrl ? 'sightings.music' : 'sightings.unreleased')
+        if (data.musicUrl?.startsWith('https://')) link(status, data.musicUrl, 'sightings.listen')
+        return
+      }
+      const next = cmd === '/next'
+      const upcoming = next ? data.shows.filter((s) => s.stamp * 1000 >= Date.now()).slice(0, 1) : data.shows
+      status.textContent = label(
+        upcoming.length ? (next ? 'sightings.next' : 'sightings.all') : 'sightings.none'
+      )
+      for (const s of upcoming) {
+        const row = document.createElement('div')
+        row.textContent =
+          s.when.replace('T', ' ') + ' · ' + s.city + ' / ' + s.venue + (next ? ' · ' + s.zone : '')
+        if (s.url.startsWith('https://')) link(row, s.url, 'sightings.tickets')
+        link(row, 'calendar.php?id=' + encodeURIComponent(s.uid), 'page.calendar')
+        status.append(row)
+      }
+      if (upcoming.length > 1) link(status, 'calendar.php', 'sightings.full')
+    } catch {
+      status.textContent = label('sightings.offline')
+    }
+  }
+  form.onsubmit = (event) => {
+    event.preventDefault()
+    if (busy) return
+    parse()
+    if (credentials) {
+      const password = input.value
+      const auth = cancel()
+      if (nickname) {
+        status.textContent = copy('terminal.already')
+        return
+      }
+      return command({ ...auth, password })
+    }
+    const line = input.value.trim()
+    if (!line) return
+    input.value = ''
+    hint()
+    if (!line.startsWith('/')) {
+      command({ cmd: 'say', message: line }, copy('terminal.sent'))
+      return
+    }
+    let [cmd, argument] = line.toLowerCase().split(/\s+/)
+    cmd = canonical.get(cmd) ?? cmd
+    const channel = argument?.replace(/^#/, '')
+    if (['/next', '/earthquakes', '/music'].includes(cmd)) return dispatch(cmd)
+    if (cmd === '/case' || cmd === '/badge') {
+      location.hash = cmd.slice(1)
+      return
+    }
+    if (cmd === '/join' && channels.includes(channel)) {
+      location.hash = 'chat/' + channel
+      return
+    }
+    if (cmd === '/reset' && nickname && confirm(words('terminal.reset', { name: nickname })))
+      return command({ cmd: 'reset', confirm: nickname }, copy('terminal.deleted'))
+    if (cmd === '/logout' && nickname) return command({ cmd: 'logout' }, copy('terminal.bye'))
+    if (cmd === '/mute' && argument) {
+      muted.add(argument)
+      applyMute()
+      status.textContent = copy('terminal.muted')
+      return
+    }
+    if (cmd === '/unmute') {
+      muted.clear()
+      applyMute()
+      status.textContent = copy('terminal.unmute')
+      return
+    }
+    status.textContent = help()
+  }
+
+  identify(null)
+  hint()
+  status.textContent = copy('terminal.returning')
+  read(focusId ? 'focus' : 'latest')
+  const interval = setInterval(() => {
+    if (!document.hidden && !initialFocus) read(newer ? 'after' : initialized ? 'poll' : 'latest')
+  }, 5500)
+  return () => {
+    disposed = true
+    clearInterval(interval)
+    if (initialized) $('tube').classList.add('peek')
+  }
 }

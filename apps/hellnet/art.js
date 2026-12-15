@@ -218,7 +218,9 @@ export async function render(project, index, kind, progress) {
       source.connect(dest)
       stream.addTrack(dest.stream.getAudioTracks()[0])
     }
-    const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 12000000 })
+    const codecs = 'video/webm;codecs=vp8' + (source ? ',opus' : '')
+    const mimeType = MediaRecorder.isTypeSupported(codecs) ? codecs : 'video/webm'
+    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12000000 })
     const done = new Promise((ok, fail) => {
       recorder.ondataavailable = (e) => {
         if (e.data.size) chunks.push(e.data)
@@ -258,7 +260,10 @@ export async function render(project, index, kind, progress) {
     }
     recorder.stop()
     await done
-    if (!chunks.length) throw Error('Empty recording. Check browser codec support.')
+    if (chunks.reduce((total, chunk) => total + chunk.size, 0) < 500)
+      throw Error(
+        'The browser returned no recorded frames. Bring the studio to the front and retry in Edge or Chrome.'
+      )
     download(new Blob(chunks, { type: 'video/webm' }), name + '.webm')
   } finally {
     if (audio) await audio.close()

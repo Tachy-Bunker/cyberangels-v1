@@ -1,10 +1,10 @@
 # Media ledger
 
-Keep the source folder and attachments offline. The project carries selected derivatives and the new artwork. Do not commit the reference mood boards, old PDF, contacts, unedited archive or mailbox credentials.
+The project carries media selected for publication, source textures and the editable composition script. Do not commit the reference mood boards, old PDF, contacts, unedited archive or mailbox credentials.
 
 | Source | Working material | Use |
 | --- | --- | --- |
-| Karakht 1000030713 | media/713.webp and brand/road.png | Original group still and basis of the fictional road artwork. Credit Karakht. |
+| Karakht 1000030713 | media/713.webp and brand/road.png | Original group still and masked silhouettes in the fictional road artwork. Credit Karakht. |
 | Karakht 1000030716 and 1000030718 | media/716.webp and media/718.webp | Group stills for alternate layouts. The separately named low-angle photo repeats 718. |
 | Press Photos 2512, 2462, 2559, 2497 | media/artist | DuskDriver.xo, HYSTEN, Tachy Bunker, zombyKlr respectively. Confirm credit. |
 | IMG_2526, hysten logo crt, IMG_2601, zombyKlr logo | media/artist | Five-second silent loops from one second in. |
@@ -14,8 +14,22 @@ Keep the source folder and attachments offline. The project carries selected der
 | Firebunker-Regular.ttf | media | User-supplied original. Wordmark outlines are generated locally. |
 | Performance design, 29 June 2026 | docs/BOOKING.md | Internal historical leads and technical questions. |
 
-## Art direction record
+## Porch plates and working files
 
-The built-in imagegen tool created the road artwork using Karakht’s 713 photograph as its reference. The painted-in environment is fictional. The full prompt follows.
+| Source | Use |
+| --- | --- |
+| [Campfire Flames](https://commons.wikimedia.org/wiki/File:Campfire_Flames.jpg), Free Nature Stock, CC0 | Flame plates masked and repeated around the tower bases. |
+| [Weathered Planks](https://polyhaven.com/a/weathered_planks), Dimitrios Savva and Dario Barresi, CC0 | Reoriented and tinted for the siding, deck, roof, steps and rails. |
+| [Rock Face](https://polyhaven.com/a/rock_face), Greg Zaal and Dario Barresi, CC0 | Stone color and grain on ground, paper and dialog edges. |
+| [Bodie church](https://www.loc.gov/pictures/item/2013632944/), Carol M. Highsmith via the Library of Congress | Masked, recolored and scaled into the burning town. No known restrictions on publication per the collection record. |
+| [Sunset after the Witch Creek Fire](https://commons.wikimedia.org/wiki/File:Firesunset2edit.jpg), Durova, public domain | Smoke and clouds in the hand-composited alternate road plate. |
+| [Minitel 1](https://commons.wikimedia.org/wiki/File:Minitel_1.JPG), Mikaël Restoux, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | Cropped, colored and angled in the photographic porch prototype. |
+| [Older AMFM radio](https://commons.wikimedia.org/wiki/File:Older_AMFM_radio.jpg), Dsw4 | Grille crop, tinted and overlaid in the radio body. Released into the public domain by the photographer. |
 
-Create a 2.2:1 ultra-wide, full bleed cinematic analogue album cover photograph without any words or graphics. Use the supplied Karakht photo as the exact reference for the FOUR musicians' black silhouettes: curly hair short man with baggy wide pants, hooded man with long flared monk cape, taller man with curly hair and tie, tallest man in jacket. Preserve the distinctive body outlines and relative heights of these four standing people, faceless in pitch black against the light, together in a loose line. Transplant the quartet to the RIGHT HALF ONLY of a desolate, cracked asphalt highway in the American Southwest in Hell. Their feet at 74% down the frame, tallest head at 35% down, all four standing between x=52% and 89%. Behind them an enormous, searing, perfectly round muted tangerine-red sun, nearly touching the ground and centred at 72% across, 43% down, a few thin dark horizontal wisps of cloud crossing the disc, with a blood-red dense dusty inferno sky, distant spiky black desert mesas, silhouette of a few weathered roadside utility poles and sagging wires disappearing into the distance only at the far RIGHT. Long black shadows stretch toward the camera on richly textured asphalt. A dark crimson dust storm blows over the road. Left 46% of the entire frame is intentionally VERY DARK almost black softly textured smoke and shadow for overlaying a title later. The image fades into near-black shadows along bottom, top and left edge, blood orange light really concentrated around the silhouettes at right. Rich distressed fine film grain, extremely contrasty, underexposed, burnt edges, authentic imperfect 1970s exploitation western movie print, darksynth doom, haunting, limited inks of black warm vermilion and red amber, photographic, beautifully art directed, NOT a painting. No text, no marks, no border, no UI, no lettering whatsoever. No additional figures, hats, vehicles, buildings or weapons.
+The first two built-in ImageGen [composition sketches and prompts](sketches/README.md) remain in documentation. After reviewing the stock prototype, the collective opened up ImageGen for the final setting. The two empty [production plate prompts](sketches/PRODUCTION.md) reproduce the direction for the environment. The four people were cut from the original Karakht 713 JPEG. The compositing script retains the same photographed figures, tonal detail and grain, adding matched direction of light, fog and shadows. Source plates and the original stay in brand/sources/ on the private branch.
+
+Run node scripts/porch-composite.mjs to rebuild the final wide and portrait WebPs. The earlier node scripts/porch.mjs makes the separate studio road artwork and two working porch prototypes. The layout uses the final composites underneath HTML for the labels, screen and controls. The Hostinger archive carries the resulting WebPs.
+
+For another production pass, shoot the monitor, keyboard and tabletop from a consistent eye position and a single warm source from the street side. A practical set photo can replace the illustrated props in the base plates. Keep dates and case copy out of the picture and retain the keyboard and radio face positions so their controls line up. Use a dark paper cutout as a reference mask for the four figures and follow their feet when rebuilding the shadows.
+
+Music files are supplied by the collective. Use approved stream excerpts and retain the source files separately. An empty binding is intentional while awaiting a track.

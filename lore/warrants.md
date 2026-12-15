@@ -2,6 +2,10 @@
 
 We are the CyberAngels, the police of Hell. Our standing order is to find and eliminate the four Dark Sinners. We issue a dead-only warrant and recruit bounty hunters through Hellnet. Each lead sends our recruits straight to a darksynth show. The crowd grows and the fugitives slip away.
 
+## Warrant No. DCLXVI
+
+We offer DCLXVI Cinders for all four Dark Sinners, dead only. At the Hell treasury, one Cinder takes one minute off your sentence. Counterfeits carry a straight flame. Our mint uses a split flame with the cut running through it.
+
 ## Wanted notices
 - Have you seen these outlaws?
 - If you know their whereabouts, bring witnesses.

@@ -554,3 +554,24 @@ a {
     font-size: 18px;
   }
 }
+
+.web-editor .tabs {
+  flex-wrap: wrap;
+}
+.web-fields {
+  display: grid;
+  gap: 12px;
+  margin: 15px 0;
+}
+.web-fields summary {
+  cursor: pointer;
+  color: var(--red);
+}
+.web-fields label {
+  display: grid;
+  gap: 5px;
+}
+.web-fields details label,
+details.web-fields label {
+  margin-top: 10px;
+}

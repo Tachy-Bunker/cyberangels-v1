@@ -11,7 +11,7 @@ $config=['base'=>$local?'http://127.0.0.1:8787':'https://cyberangels.run','mode'
 $config['chat']=$local;
 $config['puzzle']=[
     'digest'=>'86821f24ea369bc375d510084280fe647f5fcc51d5c2f310609d19fe8b6a9c8e',
-    'title'=>'Evidence 00 · Before the warrant',
+    'title'=>'Evidence · I · Before the warrant',
     'note'=>'Our lab recovered an early title test. Look closely at the letters. The fire burns inside Firebunker, the typeface Grander drew for Exomusica. We tried to black out the name. We only made it brighter.',
     'file'=>'preview.mp4'
 ];
