@@ -1,6 +1,6 @@
 import { $, asset, config, copy, roman } from './config.js'
 
-export function receiver(recover) {
+export function receiver() {
   const power = $('power'),
     tuner = $('tuner'),
     tube = $('tube'),
@@ -79,7 +79,6 @@ export function receiver(recover) {
     $('snow').style.opacity = enabled ? String(0.1 + (1 - amount) * 0.71) : '0'
     $('openSignal').hidden = !enabled || amount < 0.55
     $('openSignal').href = '#signal/' + roman[index]
-    if (amount > 0.8) recover(index)
     if (!context) return
     changeGain(master, enabled ? Number(volume.value) / 100 : 0)
     for (const [i, tape] of tapes.entries()) {
@@ -87,6 +86,7 @@ export function receiver(recover) {
         connect(tape)
         if (!tape.element || tape.failed) continue
         clearTimeout(tape.fade)
+        tape.fade = 0
         changeGain(tape.gain, amount)
         if (tape.element.paused && !tape.starting) {
           tape.starting = true
@@ -118,19 +118,22 @@ export function receiver(recover) {
     }
   }
 
-  power.onclick = () => {
-    enabled = !enabled
+  function switchPower(on) {
+    enabled = on
     power.setAttribute('aria-pressed', String(enabled))
     if (enabled && !context) audioGraph()
     if (enabled) context?.resume().catch(() => {})
     mix()
   }
+  power.onclick = () => switchPower(!enabled)
   tuner.oninput = () => {
     tube.classList.remove('peek')
-    mix()
+    if (!enabled) switchPower(true)
+    else mix()
   }
   volume.oninput = mix
   tuner.onchange = () => {
+    if (!enabled) switchPower(true)
     // When close to lock, settle on the nearest station.
     const value = Number(tuner.value)
     const station = Math.round(value / 100) * 100
@@ -147,7 +150,7 @@ export function sparks(portrait) {
   const canvas = $('embers')
   const ctx = canvas.getContext('2d')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-  const motes = Array.from({ length: 28 }, (_, n) => ({
+  const motes = Array.from({ length: 40 }, (_, n) => ({
     side: n % 2,
     seed: Math.random(),
     drift: 0.04 * Math.random(),
@@ -169,11 +172,11 @@ export function sparks(portrait) {
     for (const m of motes) {
       const flow = (m.seed + (t / 1000) * m.rate) % 1
       const x =
-        (portrait.matches ? 0.47 + m.side * 0.41 + m.seed * 0.12 : 0.39 + m.side * 0.48 + m.seed * 0.1) +
+        (portrait.matches ? 0.16 + m.side * 0.6 + m.seed * 0.2 : 0.44 + m.side * 0.39 + m.seed * 0.12) +
         Math.sin(flow * 4) * m.drift
-      const y = (portrait.matches ? 0.29 : 0.45) - flow * 0.2
+      const y = (portrait.matches ? 0.62 : 0.47) - flow * (portrait.matches ? 0.19 : 0.37)
       ctx.globalAlpha = Math.sin(flow * Math.PI) * 0.88
-      ctx.fillStyle = m.side ? '#ff8b38' : '#ffc16e'
+      ctx.fillStyle = m.side ? '#ff3867' : '#ff79a9'
       ctx.fillRect(x * width, y * height, 1 + m.seed * 2, 1 + m.seed * 2)
     }
     frame = requestAnimationFrame(draw)

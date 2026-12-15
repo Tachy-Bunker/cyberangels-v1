@@ -5,49 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>/*TITLE*/</title>
   <meta name="description" content="/*DESCRIPTION*/">
-  <meta property="og:image" content="https://cyberangels.run/media/porch-wide.webp">
-  <meta name="theme-color" content="#170a06">
+  <meta property="og:image" content="https://cyberangels.run/media/warrant-wide.webp">
+  <meta name="theme-color" content="#170710">
   <link rel="alternate" type="application/rss+xml" href="feed.php">
   <link rel="alternate" type="text/calendar" href="calendar.php">
   <link rel="icon" href="brand/cyberangels.svg">
   <style>/*STYLE*/</style>
 </head>
 <body>
-  <main id="porch" tabindex="-1">
+  <main id="warrantDesk">
     <section id="scene" aria-labelledby="porchTitle">
-      <img id="sceneArt" alt="" fetchpriority="high">
       <canvas id="embers" aria-hidden="true"></canvas>
-      <h1 class="sr" id="porchTitle"></h1>
-      <a href="#earthquakes" class="object poster" id="sightings">
-        <span class="poster-top"><img data-asset="authority" alt=""><span data-copy="poster.authority"></span></span>
-        <span class="poster-kicker" data-copy="poster.line"></span>
-        <strong class="wanted" data-copy="poster.headline"></strong>
-        <span class="act"><span data-copy="poster.top"></span><span data-copy="poster.bottom"></span></span>
-        <span class="coin"><img data-asset="cinder" alt=""><strong data-copy="poster.price"></strong> <b data-copy="poster.coin"></b></span>
-        <span class="poster-stamp"><span data-copy="poster.terms"></span><img data-asset="cinder" alt=""><span><span data-copy="card.document"></span> <span data-copy="poster.number"></span></span></span>
-        <span class="object-label"><i></i><span data-copy="poster.action"></span></span>
-      </a>
-      <a href="#files" id="filesLink" class="object pin file-pin"><i></i><span data-copy="page.files"></span></a>
-      <a href="#evidence" id="evidence" class="object pin photo-pin"><i></i><span data-copy="page.photo"></span></a>
-      <a href="#tape" id="watch" class="object pin tape-pin"><i></i><span data-copy="page.play"></span></a>
-      <div id="tube" class="object tube">
-        <img id="signalPortrait" alt="" hidden>
-        <div id="snow" aria-hidden="true"></div>
-        <div id="tubeText"><strong data-copy="terminal.title"></strong><p id="miniAlert"></p><div id="miniChat"></div></div>
-        <a id="openSignal" class="pin" href="#signal/I" hidden><i></i><span data-copy="radio.file"></span></a>
-      </div>
-      <a href="#chat/lobby" id="chat" class="object keyboard">
-        <span class="object-label"><i></i><span data-copy="radio.chat"></span></span>
-      </a>
-      <div class="object tuner">
-        <div class="dial-label"><b id="stationName" aria-live="polite"></b><span data-copy="radio.tune"></span></div>
-        <input id="tuner" type="range" min="0" max="300" step="1" value="0">
-      </div>
-      <button id="power" class="object power" aria-pressed="false"><i></i><span data-copy="radio.power"></span></button>
-      <div class="object volume"><label for="volume"><i></i><span data-copy="radio.volume"></span></label><input id="volume" type="range" min="0" max="100" value="100"></div>
-      <a href="#badge" id="application" class="object paper application"><span data-copy="card.app"></span><strong data-copy="card.draft"></strong><span class="object-label"><i></i><span data-copy="page.badge"></span></span></a>
-      <div class="object paper contact"><span data-copy="booking.label"></span><a href="#booking" id="booking"><strong data-copy="booking.contact"></strong></a><a id="contactEmail" class="object-label"><i></i><span data-copy="booking.email"></span></a></div>
-      <a href="#case" class="object pin badge-pin"><img data-asset="authority" alt=""><i></i><span data-copy="puzzle.header"></span></a>
+      <section class="warrant">
+        <div class="paper-sheet" aria-hidden="true"></div>
+        <div class="warrant-copy">
+          <div class="poster-top">
+            <img data-asset="authority" alt="">
+            <div><strong data-copy="poster.issuer"></strong><p data-copy="poster.authority"></p></div>
+          </div>
+          <div class="headline" aria-hidden="true">
+            <p data-copy="poster.line"></p>
+            <strong class="wanted" data-copy="poster.headline"></strong>
+          </div>
+          <h1 class="act" id="porchTitle"><span data-copy="poster.top"></span><span data-copy="poster.bottom"></span></h1>
+          <div class="warrant-terms">
+            <div class="coin">
+              <img data-asset="cinder" alt="">
+              <div><small data-copy="poster.reward"></small><strong><span data-copy="poster.price"></span> <span data-copy="poster.coin"></span></strong></div>
+            </div>
+            <div class="poster-stamp">
+              <span data-copy="poster.terms"></span>
+              <span><span data-copy="card.document"></span> <span data-copy="poster.number"></span></span>
+            </div>
+          </div>
+          <a href="#earthquakes" class="btn primary warrant-button" id="sightings"><i></i><span data-copy="poster.action"></span></a>
+        </div>
+        <a href="#files" id="filesLink" class="window">
+          <div class="window-cut"><img id="sceneArt" alt="" fetchpriority="high"></div>
+          <span class="pin window-pin"><i></i><span data-copy="page.files"></span></span>
+        </a>
+      </section>
+      <section class="equipment" data-aria="page.equipment">
+        <div class="minitel">
+          <img class="minitel-case" data-asset="minitel" alt="">
+          <div id="tube" class="tube">
+            <img id="signalPortrait" alt="" hidden>
+            <div id="snow" aria-hidden="true"></div>
+            <div id="tubeText"><strong data-copy="terminal.title"></strong><p id="miniAlert"></p><div id="miniChat"></div></div>
+            <a id="openSignal" class="pin" href="#signal/I" hidden><i></i><span data-copy="radio.file"></span></a>
+          </div>
+          <a href="#chat/lobby" id="chat" class="keyboard">
+            <span class="pin"><i></i><span data-copy="radio.chat"></span></span>
+          </a>
+        </div>
+        <div class="records">
+          <a href="#evidence" id="evidence" class="photos">
+            <span class="polaroid photo-back"><img data-asset="motion" alt=""></span>
+            <span class="polaroid photo-front"><img data-asset="group" alt=""></span>
+            <span class="pin"><i></i><span data-copy="page.photo"></span></span>
+          </a>
+          <div class="slips">
+            <a href="#badge" id="application" class="paper application">
+              <span data-copy="card.app"></span><strong data-copy="card.draft"></strong>
+              <span class="pin"><i></i><span data-copy="page.badge"></span></span>
+            </a>
+            <div class="paper contact">
+              <span data-copy="booking.label"></span>
+              <a href="#booking" id="booking"><strong data-copy="booking.contact"></strong></a>
+              <a id="contactEmail" class="pin"><i></i><span data-copy="booking.email"></span></a>
+            </div>
+          </div>
+        </div>
+        <div class="receiver" data-aria="radio.receiver">
+          <img class="receiver-case" data-asset="receiver" alt="">
+          <div class="tuner">
+            <div class="dial-label"><b id="stationName" aria-live="polite"></b><span data-copy="radio.tune"></span></div>
+            <input id="tuner" type="range" min="0" max="300" step="1" value="0">
+          </div>
+          <button id="power" class="power" aria-pressed="false"><i aria-hidden="true"></i><span data-copy="radio.power"></span></button>
+          <div class="volume"><label for="volume" data-copy="radio.volume"></label><input id="volume" type="range" min="0" max="100" value="100"></div>
+        </div>
+      </section>
     </section>
   </main>
   <footer>
@@ -56,7 +94,7 @@
     <a href="#credits" data-copy="page.credits"></a>
   </footer>
   <dialog id="modal" aria-labelledby="modalName">
-    <div class="modalHead"><span id="modalName"></span><button class="btn" id="close" data-copy="page.close"></button></div>
+    <div class="modalHead"><div class="modalTitle"><span id="modalName"></span><a id="modalRss" href="feed.php" data-copy="newsletter.rss" hidden></a></div><button class="btn" id="close" data-copy="page.close"></button></div>
     <div id="body"></div>
   </dialog>
   <script>/*APP*/</script>

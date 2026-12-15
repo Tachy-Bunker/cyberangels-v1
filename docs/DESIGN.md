@@ -2,21 +2,21 @@
 
 We are the CyberAngels, the police of Hell. We have orders to find the four Dark Sinners and bring them back dead. We recruit the audience as bounty hunters. Every lead delivers more fans to the show. The fun comes from our refusal to notice.
 
-## The porch is the page
+## The warrant is the whole scene
 
-The recruit stands outside an abandoned Hell Police post. The wall is on the left. A short rail ends at steps on the right, with only a sliver of roof overhead. Below the poster sits a terminal. The road takes up the right side beyond the porch in the wide layout. The portrait layout puts the table under the landscape so every major object stays within reach.
+Warrant No. DCLXVI floats in ash and pink fog. CyberAngels and Hell Police identify the issuer above the large WANTED typography. The poster type is dark ink printed into textured paper. Keep Firebunker for the act and VT323 for the issuer and practical controls. The paper is cooler pink and bone around the ink and darkens into red near the edges. Glowing pink edges link the paper, the damaged buttons and the dialogs to the equipment.
 
-A scorched warrant gives the charge, price and date list. An amber point marks each object the audience can use. Keep the two title lines whole while tearing the paper around them. The investigation slip is the booking contact. The application opens a hunter card, with an alias printed locally and a QR leading back to the warrant. The price is DCLXVI Cinders. Each Cinder buys one minute off a sentence in Hell. The split flame is its mint mark. In-world counts use Roman numerals. Confirmed concert dates and their times use ordinary date notation.
+The right side tears open into a burning Old West town with infernal towers, heavy red smoke and a synthwave sun. Karakht’s original four figures remain visible through the window. Their own faces, clothing, backlight and grain are part of the photograph. The set has no porch or wall. Below the floating poster, the terminal, two evidence prints and receiver form the desk. On narrow screens the poster copy stacks over the window and the equipment remains reachable below.
 
-Use the actual faces and outlines of the four artists. The final porch, hardware and town use generated photographic plates after the stock-only prototype. The four performers use the original Karakht photograph, with softened masks and matching density at the feet. Fire supplies the environmental red. Keep the wood, stone and fog close to charcoal and neutral brown. The early studies are in [the sketch record](sketches/README.md). Directions for expanding the authority and the four-artist mark are in [the identity notes](IDENTITY.md).
+The CyberAngels offer DCLXVI Cinders. Each Cinder buys one minute off a sentence in Hell and carries the split flame mint mark. In-world counts use Roman numerals. Confirmed concert dates and their times use ordinary date notation. The Earthquakes tab opens dates and tickets. The Evidence prints open the original photography from Karakht. The investigation slip is the booking contact and the application opens a downloadable hunter card.
 
 ## Hell Police Minitel
 
-The glowing keyboard opens two rooms. Returning to the porch leaves the latest chat on the screen. The receiver only plays once switched on. It pulls a portrait out of the static when a station locks. Move the tuning handle through interference before the next track comes through. Keep CRT grain inside the screen and avoid flashing the whole composition. Motion settings suppress decorative sparks and scan motion.
+The keyboard opens two rooms. Returning to the scene leaves the latest chat on the CRT in pink-red phosphor. Only the screen uses scan lines. The larger radio has a dish, a bright power control and a wide tuning handle. The first deliberate tuning move switches the receiver on. Between stations, interference covers the transition and the visible portrait changes. Motion settings suppress decorative sparks and scan motion.
 
-Typing /signup registers and connects in a single action. /login returns a recruit to the same nickname. /help and /? show commands. /reset erases the account and returns the nickname to the pool. Visitors can post immediately under an assigned Guest number. Show and music lookups also work without an account. A recruit can open or copy a transmission without disclosing any account tag. Chat, channels and individual messages can be opened through the URL fragment. Keep actual consent explicit and keep all tracking fictional.
+Visitors can post immediately under an assigned Guest number. A named account is optional. Reading, show and music lookups require no account. A recruit can open or copy a transmission without disclosing any account tag. Chat, channels and individual messages can be opened through the URL fragment. The quiet composer shows autocomplete or command results underneath when there is something to display. The underlined RSS link sits with the newsletter title.
 
-The easy reward is the hunter card. The harder reward comes from seeing the four RX sentences and solving the separate property-room case. The clue is readable with sound off. See the [operator notes](OPERATIONS.md) for staging and replacement.
+The missing reel, report and clue text are archived for a possible future campaign. The public warrant has no playable evidence tape or puzzle entry. The easy reward is the hunter card. It stays local to the visitor’s browser.
 
 ## Ideas to try after the first show
 

@@ -54,6 +54,14 @@ Updated 15 December 2026. One private source project, two release rhythms. The p
 - [ ] Choose and clear the four tracks. Bind one per artist, test from the staging origin and review stream levels during a rehearsal.
 - [x] Shift the palette from orange to charcoal, bone and deep red. Angle both devices, rebuild the application and contact slips, and break up the button outlines.
 
+### Floating warrant revision
+
+- [x] Remove the porch, wall and evidence player. Bring back large warrant typography and give CyberAngels an issuer line.
+- [x] Frame the original band photo in a torn window over a burning ghost town. Increase red flames, heavy fog and magenta neon. Use the same light on the paper, CRT preview and dialog borders.
+- [x] Turn Karakht’s photos into clickable Evidence prints. Build a larger parabolic radio with brighter controls and power-on through tuning.
+- [x] Remove public reel, case and report links and chat commands. Place RSS beside the newsletter titles and keep the composer clear above the sender.
+- [ ] Bind the four approved radio tracks and listen on the staging domain.
+
 ### 03 · Working studio
 
 - [x] Windows build and portable workspace. Custom formats, multi-page artwork, photo, soundtrack and video import, motion, still and clip export.

@@ -15,7 +15,6 @@ const labels = {
   newsletter: 'Newsletter signup',
   terminal: 'Minitel',
   hints: 'Command hints',
-  puzzle: 'Case file & clues',
   splash: 'Rotating dispatches',
 }
 const kindFor = (key) => (key === 'audio' ? 'audio' : ['film', 'clip'].includes(key) ? 'video' : 'image')

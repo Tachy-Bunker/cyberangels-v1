@@ -21,14 +21,11 @@ for (const dir of [pub + '/brand', pub + '/hellnet', pub + '/licenses', 'dist/wi
 fs.mkdirSync(pub + '/media/artist', { recursive: true })
 for (const n of [
   'road.webp',
-  'porch-wide.webp',
-  'porch-tall.webp',
   'stone.webp',
   'grain.webp',
   '713.webp',
   '716.webp',
   '718.webp',
-  'transmission.mp4',
   'Firebunker-Regular.ttf',
 ])
   include('media/' + n)
@@ -89,7 +86,7 @@ for (const [app, base, dest] of [
     format: 'iife',
     write: false,
     minify: true,
-    loader: { '.md': 'text', '.svg': 'dataurl', '.webp': 'dataurl' },
+    loader: { '.md': 'text', '.svg': 'dataurl', '.webp': 'dataurl', '.png': 'dataurl' },
   })
   const html = read(dir + 'index.html')
     .replace('/*TITLE*/', () => htmlEscape(siteConfig.page.title))

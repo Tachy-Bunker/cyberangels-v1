@@ -2,14 +2,12 @@ import template from './site.template.json'
 
 export { template }
 export const roman = ['I', 'II', 'III', 'IV']
-export const offsets = [6, 3, 8, 9]
 export const $ = (key) => document.getElementById(key)
 export const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   )
-export const here = (route) => '#' + route
 export const isFile = location.protocol === 'file:'
 
 export function assetPath(value, kind) {
@@ -59,6 +57,8 @@ export const asset = (key) => config.assets[key]
 export function bind(root = document) {
   for (const node of root.querySelectorAll('[data-copy]')) node.textContent = copy(node.dataset.copy)
   for (const node of root.querySelectorAll('[data-asset]')) node.src = asset(node.dataset.asset)
+  for (const node of root.querySelectorAll('[data-aria]'))
+    node.setAttribute('aria-label', copy(node.dataset.aria))
 }
 export async function readConfig() {
   if (!isFile) {

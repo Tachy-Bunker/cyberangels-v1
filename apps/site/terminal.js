@@ -1,19 +1,8 @@
-import { $, clipCopy, config, copy, h, roman, send, shows, stamp, words } from './config.js'
+import { $, clipCopy, config, copy, h, send, shows, stamp, words } from './config.js'
 import { newsletter } from './newsletter.js'
 
 const channels = ['lobby', 'music']
-const commands = [
-  '/next',
-  '/earthquakes',
-  '/music',
-  '/join',
-  '/case',
-  '/badge',
-  '/help',
-  '/?',
-  '/mute',
-  '/unmute',
-]
+const commands = ['/next', '/earthquakes', '/music', '/join', '/badge', '/help', '/?', '/mute', '/unmute']
 const guests = ['/signup', '/login']
 const recruits = ['/reset', '/logout']
 const canonical = new Map([
@@ -65,22 +54,23 @@ export function terminal({ show, room, focus, active }) {
           '</a>'
       )
       .join('')}
-      <a class="decrypt" href="#case">/case ↗</a></div>
+    </div>
     <div class="log-wrap"><div id="log" tabindex="0" role="log" aria-label="${h('terminal.messages')}"></div></div>
-    <div id="radioStatus" role="status"></div>
-    <div class="hint"><p id="prompt"></p><button id="completion" type="button" hidden></button></div>
     <form id="say" autocomplete="off" novalidate>
       <label><span id="sender"></span><input id="line" aria-label="${h('terminal.composer')}" maxlength="420" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
       <button class="btn primary">${h('terminal.send')}</button>
     </form>
+    <div class="hint" hidden><p id="prompt"></p><button id="completion" type="button" hidden></button></div>
+    <div id="radioStatus" role="status"></div>
     <div id="radioNewsletter"></div>
   </div>`
   )
-  newsletter($('radioNewsletter'), true)
+  newsletter($('radioNewsletter'), { compact: true })
   const log = $('log'),
     status = $('radioStatus'),
     input = $('line'),
-    prompt = $('prompt')
+    prompt = $('prompt'),
+    hintArea = prompt.parentElement
   const complete = $('completion'),
     sender = $('sender'),
     form = $('say')
@@ -235,7 +225,7 @@ export function terminal({ show, room, focus, active }) {
         focusId = 0
         status.textContent = copy('terminal.expired')
       } else if (status.dataset.offline || authenticated) {
-        status.textContent = copy(nickname ? 'terminal.prompt' : 'terminal.returning')
+        status.textContent = ''
       }
       delete status.dataset.offline
       render(mode)
@@ -257,6 +247,7 @@ export function terminal({ show, room, focus, active }) {
   )
   function hint() {
     prediction = ''
+    hintArea.hidden = !credentials && !input.value.startsWith('/')
     complete.hidden = true
     if (credentials) {
       prompt.textContent = copy('terminal.masked')
@@ -414,7 +405,7 @@ export function terminal({ show, room, focus, active }) {
     cmd = canonical.get(cmd) ?? cmd
     const channel = argument?.replace(/^#/, '')
     if (['/next', '/earthquakes', '/music'].includes(cmd)) return dispatch(cmd)
-    if (cmd === '/case' || cmd === '/badge') {
+    if (cmd === '/badge') {
       location.hash = cmd.slice(1)
       return
     }
@@ -442,7 +433,6 @@ export function terminal({ show, room, focus, active }) {
 
   identify(null)
   hint()
-  status.textContent = copy('terminal.returning')
   read(focusId ? 'focus' : 'latest')
   const interval = setInterval(() => {
     if (!document.hidden && !initialFocus) read(newer ? 'after' : initialized ? 'poll' : 'latest')

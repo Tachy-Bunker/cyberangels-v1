@@ -33,7 +33,7 @@ In Hellnet, open **Website**. Import the current site.json to make revisions, or
 
 - **Source branch.** Put exported site.json at apps/site/site.json. Extract any new media/ or brand/ files at the repository root so the stored paths resolve. Run the tests and rebuild the deployment branch. Static labels, snapshot metadata and offline preview are then updated together.
 - **Deployment branch.** A copy-only edit can be made by replacing site.json beside index.html and committing any attached media there. A served page reads that file on load. The next source build will use apps/site/site.json, so carry the revision into main too. The downloadable ZIP from the editor contains only the website JSON and the bound files attached in the editor.
-- **Artwork.** Keep the wide and tall images at 16:9 and 9:16. At square and narrower sizes the portrait board is used. Vertical scrolling reveals the rest when needed. Use the same positions if replacing artwork without adjusting CSS. Do not copy the sketch images into the publish tree.
+- **Artwork.** The wide and tall assets live inside the torn warrant window. The narrow layout uses a closer crop at 760 CSS pixels and below. Retain the CRT and receiver control positions when replacing either device. Run node scripts/warrant-art.mjs to rebuild the supplied composites.
 
 | Direct link | Opens |
 | --- | --- |
@@ -44,7 +44,7 @@ In Hellnet, open **Website**. Import the current site.json to make revisions, or
 | #nw | Newsletter signup |
 | #bk | Investigation slip and booking email |
 | #nw-bk | Booking and newsletter signup |
-| #files, #signal/I through #signal/IV, #case, #report, #credits, #tape, #evidence | Artist files, evidence and case dialogs |
+| #files, #signal/I through #signal/IV, #credits, #evidence | Artist files, credits and original photo prints |
 
 The signup form also lives below the Minitel composer. A successful request shows a confirmation prompt and hides the form until the page reloads. The email link must still be confirmed to start delivery.
 
@@ -56,9 +56,9 @@ Anyone can use /next for the next Earthquake or /earthquakes for all published c
 
 The terminal starts at the latest thirty messages. Go to the top to fetch the previous thirty. The copy control copies only the message text. The arrow opens a permanent fragment while that message remains in history. Posts remain available for up to seven days. The worker clears expired rows. Operators can copy, remove or mute from their protected desk. The public composer has no reporting queue. Each network is limited to five posts per thirty seconds and sixty per hour.
 
-## ARG · operator spoilers
+## Archived ARG · operator spoilers
 
-Every artist file includes a short RX sentence. Read the channels highest first. Use the Roman numeral beside RX as a one-based index into the letters of the sentence and extract that letter and the next. The four resulting pairs form a passphrase. The automated test reconstructs it from the visible interface. The server verifies its digest and serves the private note and media only after a match. There is no client-side answer check.
+The reel and report are hidden in the current release. The PHP vault is off by default. The earlier artist files included a short RX sentence. Read the channels highest first. Use the Roman numeral beside RX as a one-based index into the letters of the sentence and extract that letter and the next. The four resulting pairs form a passphrase. The test now checks that the public route stays closed. The server verifies its digest and serves the private note and media only after a match. There is no client-side answer check.
 
 The rehearsal prize is the six-second Firebunker test and a note on its design. For a live drop, copy an approved MP4, WebM, MP3 or Ogg into the private directory and update the puzzle file, note and title in the private config. The default name is preview.mp4. The example in extras stays on the private source branch. To rotate the puzzle, change the four traces, adjust the instructions if necessary, replace the uppercase answer’s SHA-256 digest in the live config and the setup template, then rerun the end-to-end test. Replacing the reward alone requires no site rebuild. A recipient can copy or share a solved reward. Use a teaser cleared for fans.
 

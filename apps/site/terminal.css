@@ -1,6 +1,6 @@
 .terminal {
-  color: #f6bc89;
-  background: linear-gradient(#160b06e5, #22100bf7), var(--stone);
+  color: #efc0d0;
+  background: linear-gradient(#1b0817e8, #230b20f7), var(--stone);
 }
 .chatdesk {
   padding: clamp(10px, 3vw, 23px);
@@ -12,30 +12,27 @@
   margin-bottom: 0.55em;
 }
 .rooms a {
-  color: #dfab83;
+  color: #d694b6;
   padding: 0.32em 0.45em;
   text-decoration: none;
 }
 .rooms a[aria-current='true'] {
-  color: #ff8250;
-  background: #4b2314;
-  border-block-end: 2px solid #dc7747;
-}
-.rooms .decrypt {
-  margin-left: auto;
-  text-align: right;
+  color: #ffb6d2;
+  background: #4d1137;
+  border-block-end: 2px solid #e14782;
+  box-shadow: 0 2px 6px #eb477140;
 }
 .log-wrap {
   padding: 4px;
-  background: linear-gradient(125deg, #4b2111, #150a04 45%, #75492e), var(--stone);
+  background: linear-gradient(125deg, #5d1a42, #1a0717 45%, #974267), var(--stone);
   background-blend-mode: overlay;
 }
 #log {
   position: relative;
-  height: clamp(152px, 31dvh, 390px);
+  height: clamp(145px, 31dvh, 390px);
   overflow: auto;
   overflow-anchor: none;
-  background: #100906;
+  background: #100611;
   padding: 0.5em 0.6em;
   overflow-wrap: anywhere;
 }
@@ -43,13 +40,13 @@
   margin: 0 0 0.39em;
 }
 #log p.linked {
-  outline: 1px solid #d67e4d;
-  background: #522613;
+  outline: 1px solid #e271a1;
+  background: #571735;
 }
 #log b,
 #log a,
 #radioStatus {
-  color: #ff9a72;
+  color: #ff96b8;
   font-weight: 400;
 }
 .message-tools {
@@ -66,41 +63,43 @@
 }
 .message-tools button:hover,
 .message-tools a:hover {
-  background: #75351d;
+  background: #7e2250;
 }
 .page-chat {
   display: block;
-  color: #efac7b;
-  background: #39190b;
+  color: #f4a8c9;
+  background: #3c0e29;
   width: 100%;
   margin: 0.2em 0 0.5em;
   padding: 0.2em;
 }
 #radioStatus {
-  padding: 0.46em 0 0.15em;
-  min-height: 1.6em;
+  padding: 0.35em 0 0.15em;
   max-height: 145px;
   overflow: auto;
   overflow-wrap: anywhere;
 }
+#radioStatus:empty {
+  padding: 0;
+}
 #radioStatus div {
-  color: #ffdbad;
+  color: #ffdbeb;
   margin: 4px 0;
 }
 #radioStatus a {
-  color: #fff3da;
+  color: #fff1f8;
 }
 .hint {
-  color: #d3a887;
-  min-height: 1.35em;
+  color: #e7aac6;
   font-size: 0.92em;
   display: flex;
   justify-content: space-between;
   gap: 0.4em;
   align-items: center;
+  margin-top: 0.32em;
 }
 #completion {
-  color: #fd9358;
+  color: #ff87af;
   font-size: 0.87em;
   border-bottom: 1px dotted currentColor;
   text-align: right;
@@ -110,10 +109,10 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.45em;
   align-items: end;
-  margin-top: 0.31em;
+  margin-top: 0.41em;
 }
 #say label {
-  color: #eeb88e;
+  color: #ffc0da;
   min-width: 0;
   font-size: 0.86em;
 }
@@ -122,12 +121,18 @@
   width: 100%;
   margin-top: 0.2em;
   padding: 0.46em;
-  color: #ffe4c5;
+  color: #ffe4ec;
+  border-color: #6b324c;
+  background: #190916;
 }
 #line::placeholder {
-  color: #bb9d83;
+  color: #c59ab2;
   opacity: 1;
 }
 #say button {
   min-height: 43px;
+}
+.newsletter input[type='email'] {
+  border-color: #6b324c;
+  background: #160914;
 }

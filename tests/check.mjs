@@ -67,7 +67,7 @@ try {
   assert(!ics.includes('private'))
   assert(!(await (await fetch(baseURL + 'calendar.php?id=unknown')).text()).includes('BEGIN:VEVENT'))
   assert.equal((await api('moderate', {})).status, 401)
-  assert.equal((await api('puzzle', { answer: 'wrong' })).status, 422)
+  assert.equal((await api('puzzle', { answer: 'wrong' })).status, 404)
   const unavailable = await fetch(baseURL + 'preview.mp4')
   const stub = Buffer.from(await unavailable.arrayBuffer())
   assert(
@@ -118,9 +118,13 @@ try {
   await el('close').click()
   await shot('site', true)
   assert.equal(await el('sceneArt').evaluate((img) => img.naturalWidth), 1920)
-  await el('watch').click()
-  await page.locator('video').waitFor()
-  await page.keyboard.press('Escape')
+  assert.equal(await el('watch').count(), 0)
+  assert.equal(await el('power').getAttribute('aria-pressed'), 'false')
+  await el('tuner').focus()
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await el('power').getAttribute('aria-pressed'), 'true')
+  await el('power').click()
+  assert.equal(await el('power').getAttribute('aria-pressed'), 'false')
   await el('evidence').click()
   await el('next').click()
   await el('close').click()
@@ -148,6 +152,17 @@ try {
   ]) {
     await page.goto(baseURL + hash)
     await page.locator(selector).waitFor()
+    if (hash === '#nw') {
+      assert.equal(await el('modalName').textContent(), 'Join the hunt!')
+      assert.equal(await el('modalRss').isVisible(), true)
+      assert.equal(await el('body').locator('h2').count(), 0)
+      assert.equal(
+        await el('body')
+          .getByText(/Darksynth earthquakes will happen/)
+          .count(),
+        1
+      )
+    }
     if (hash.includes('bk'))
       assert.match(await page.locator('.booking-slip a').getAttribute('href'), /^mailto:/)
   }
@@ -179,16 +194,24 @@ try {
   await page.goto(baseURL + '#chat/lobby')
   await el('line').fill('Anonymous witness')
   await el('line').press('Enter')
-  await el('log').getByText(/Anonymous witness/).waitFor()
+  await el('log')
+    .getByText(/Anonymous witness/)
+    .waitFor()
   assert.equal(await el('sender').textContent(), 'Guest1 >')
-  const guestCookie = (await page.context().cookies()).find((c)=>c.name === 'hellnet_guest')
+  const guestCookie = (await page.context().cookies()).find((c) => c.name === 'hellnet_guest')
   assert(guestCookie?.httpOnly)
-  const anotherGuest = await (await api('chat', {cmd:'say',room:'lobby',message:'Second witness'})).json()
-  assert.equal(anotherGuest.guest,'Guest2')
+  const anotherGuest = await (
+    await api('chat', { cmd: 'say', room: 'lobby', message: 'Second witness' })
+  ).json()
+  assert.equal(anotherGuest.guest, 'Guest2')
   await page.reload()
   await el('sender').getByText('Guest1 >').waitFor()
   await page.getByText('#music', { exact: true }).click()
   assert.equal(await el('line').getAttribute('placeholder'), '/signup [nickname] [password]')
+  assert.equal(await page.locator('.chatdesk a[href="#case"]').count(), 0)
+  assert.equal(await page.locator('.hint').isVisible(), false)
+  assert.equal(await page.locator('#radioNewsletter h2').textContent(), 'Sightings newsletter')
+  assert.equal(await page.locator('#radioNewsletter .newsletter-title a').textContent(), 'RSS')
   await shot('signup')
   const command = async (line, pattern) => {
     await el('line').fill(line)
@@ -286,21 +309,13 @@ try {
   assert.equal(chat.messages.length, 1)
   assert(!('sender' in chat.messages[0]) && !('tag' in chat.messages[0]))
   assert.equal((await api('chat', { room: 'shows' })).status, 422)
-  await page.locator('.decrypt').click()
-  await el('traces').locator('a').first().waitFor()
-  const words = await el('traces').locator('a').allTextContents()
-  const answer = words
-    .map((w) => {
-      const [freq, txt] = w.split(' / '),
-        offset = { III: 2, VI: 5, VIII: 7, IX: 8 }[freq.split('RX ')[1]]
-      return txt.replace(/[^a-z]/gi, '').slice(offset, offset + 2)
-    })
-    .join('')
-  await el('answer').fill(answer)
-  await el('decode').locator('button').click()
-  await el('reward').locator('video').waitFor()
-  await shot('vault')
-  await el('close').click()
+  await command('/case', /earthquakes/)
+  assert.equal(await el('traces').count(), 0)
+  for (const hash of ['#case', '#report', '#tape']) {
+    await page.goto(baseURL + hash)
+    await el('modal').waitFor({ state: 'hidden' })
+    assert.equal(await el('reward').count(), 0)
+  }
   await page.goto(baseURL + '#nw')
   await el('email').fill('reader@example.test')
   await el('signup').locator('.primary').click()
@@ -501,7 +516,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'Calendar, RSS, channel separation, message links, copy, pagination, mute and ARG reward passed.'
+    'Calendar, RSS, channel separation, message links, copy, pagination, mute and hidden ARG routes passed.'
   )
   console.log('Studio, project transfer, PNG, carousel, WebM, mobile and site checks passed.')
 } finally {

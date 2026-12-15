@@ -33,3 +33,10 @@ Run node scripts/porch-composite.mjs to rebuild the final wide and portrait WebP
 For another production pass, shoot the monitor, keyboard and tabletop from a consistent eye position and a single warm source from the street side. A practical set photo can replace the illustrated props in the base plates. Keep dates and case copy out of the picture and retain the keyboard and radio face positions so their controls line up. Use a dark paper cutout as a reference mask for the four figures and follow their feet when rebuilding the shadows.
 
 Music files are supplied by the collective. Use approved stream excerpts and retain the source files separately. An empty binding is intentional while awaiting a track.
+
+
+## Floating warrant
+
+The current site uses a separate burning-town plate and a transparent receiver made with built-in ImageGen. The original source group photo is preserved in the compositing script, shared with the earlier porch plate. The screen and keyboard are a masked crop of the earlier Minitel. Both Evidence prints use Karakht’s supplied photos.
+
+Run node scripts/warrant-art.mjs to rebuild media/warrant-wide.webp, media/warrant-tall.webp, media/minitel.webp and media/receiver.webp. Source images remain in brand/sources/ and are excluded from the deploy archive. The CSS applies print grain, neon edges and phosphor to the live interface. The full [generation prompts](sketches/WARRANT.md) are recorded separately. The playable tape remains in the source archive.

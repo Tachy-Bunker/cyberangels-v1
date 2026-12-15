@@ -34,9 +34,9 @@ export function application(show) {
     canvas.height = height
     const c = canvas.getContext('2d')
     const tint = c.createLinearGradient(0, 0, w, height)
-    tint.addColorStop(0, '#f3bb76')
-    tint.addColorStop(0.4, '#e0b274')
-    tint.addColorStop(1, '#a06239')
+    tint.addColorStop(0, '#f2bfcd')
+    tint.addColorStop(0.4, '#dfabbe')
+    tint.addColorStop(1, '#995478')
     c.fillStyle = tint
     c.fillRect(0, 0, w, height)
     c.globalCompositeOperation = 'multiply'
@@ -44,15 +44,15 @@ export function application(show) {
     c.drawImage(texture, 0, 0, w, height)
     c.globalCompositeOperation = 'source-over'
     c.globalAlpha = 1
-    c.strokeStyle = '#572719'
+    c.strokeStyle = '#57163b'
     c.lineWidth = 3
     c.strokeRect(26, 26, 1148, 698)
     c.lineWidth = 10
     c.strokeRect(44, 44, 1112, 662)
-    c.strokeStyle = '#a84926'
+    c.strokeStyle = '#b63c73'
     c.lineWidth = 3
     c.strokeRect(63, 63, 1074, 624)
-    c.fillStyle = '#401a0f'
+    c.fillStyle = '#3b0d29'
     c.drawImage(badge, 83, 87, 181, 108)
     c.font = '74px VT323'
     c.fillText(copy('poster.issuer').toUpperCase(), 294, 151, 800)
@@ -74,12 +74,12 @@ export function application(show) {
       680
     )
     c.fillText(copy('card.valid') + ' · ' + copy('card.site'), 89, 647, 680)
-    c.fillStyle = '#572719'
+    c.fillStyle = '#57163b'
     c.fillRect(790, 327, 322, 322)
-    c.fillStyle = '#bb5930'
+    c.fillStyle = '#b84078'
     c.fillRect(798, 335, 306, 306)
     c.drawImage(qr, 808, 345, 286, 286)
-    c.fillStyle = '#fae5bd'
+    c.fillStyle = '#fae2ea'
     c.fillRect(925, 462, 52, 52)
     c.drawImage(mark, 930, 467, 42, 42)
   }
@@ -92,7 +92,7 @@ export function application(show) {
       errorCorrectionLevel: 'H',
       margin: 4,
       width: 286,
-      color: { dark: '#2b100b', light: '#fae5bd' },
+      color: { dark: '#28091b', light: '#fae2ea' },
     }).then(() => qr),
     document.fonts.load('74px Fire'),
     document.fonts.load('74px VT323'),
