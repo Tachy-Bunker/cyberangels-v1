@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/local.mjs",
+    "rehearsal": "node scripts/local.mjs --rehearsal",
     "test": "npm run build && node tests/check.mjs",
     "branch:hostinger": "node scripts/branch.mjs",
     "format": "prettier --write \"apps/**/*.{css,js,json}\" \"tests/*.mjs\" \"scripts/*.mjs\""

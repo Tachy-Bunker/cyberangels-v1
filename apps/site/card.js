@@ -53,7 +53,9 @@ export function application(show) {
     c.lineWidth = 3
     c.strokeRect(63, 63, 1074, 624)
     c.fillStyle = '#3b0d29'
-    c.drawImage(badge, 83, 87, 181, 108)
+    const badgeHeight = 108
+    const badgeWidth = (badgeHeight * badge.naturalWidth) / badge.naturalHeight
+    c.drawImage(badge, 83 + (181 - badgeWidth) / 2, 87, badgeWidth, badgeHeight)
     c.font = '74px VT323'
     c.fillText(copy('poster.issuer').toUpperCase(), 294, 151, 800)
     c.font = '34px VT323'
@@ -81,7 +83,8 @@ export function application(show) {
     c.drawImage(qr, 808, 345, 286, 286)
     c.fillStyle = '#fae2ea'
     c.fillRect(925, 462, 52, 52)
-    c.drawImage(mark, 930, 467, 42, 42)
+    const markHeight = (42 * mark.naturalHeight) / mark.naturalWidth
+    c.drawImage(mark, 930, 488 - markHeight / 2, 42, markHeight)
   }
   const qr = document.createElement('canvas')
   resources = Promise.all([

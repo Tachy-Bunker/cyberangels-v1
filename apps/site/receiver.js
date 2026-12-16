@@ -9,7 +9,8 @@ export function receiver() {
     context,
     master,
     noiseGain
-  const tapes = config.artists.map((artist) => ({ url: artist.audio }))
+  const openedAt = performance.now()
+  const tapes = config.artists.map((artist) => ({ url: artist.audio, phase: Math.random() }))
 
   function audioGraph() {
     context = new AudioContext()
@@ -49,7 +50,30 @@ export function receiver() {
     context.createMediaElementSource(element).connect(gain).connect(master)
     tape.gain = gain
     tape.element = element
+    element.addEventListener('loadedmetadata', () => seek(tape))
+    element.addEventListener('seeked', mix)
+    element.addEventListener('playing', mix)
+    element.addEventListener('waiting', mix)
     element.addEventListener('error', () => {
+      tape.failed = true
+      mix()
+    })
+  }
+
+  function seek(tape) {
+    const { element, phase } = tape
+    const elapsed = (performance.now() - openedAt) / 1000
+    const duration = element.duration
+    if (Number.isFinite(duration) && duration > 0) {
+      element.currentTime = (phase * duration + elapsed) % duration
+    }
+  }
+
+  function play(tape) {
+    if (!tape.element.paused) return
+    seek(tape)
+    tape.element.play().catch((error) => {
+      if (error.name === 'AbortError') return
       tape.failed = true
       mix()
     })
@@ -81,30 +105,21 @@ export function receiver() {
     $('openSignal').href = '#signal/' + roman[index]
     if (!context) return
     changeGain(master, enabled ? Number(volume.value) / 100 : 0)
+    let music = 0
     for (const [i, tape] of tapes.entries()) {
       if (enabled && i === index && amount > 0.035) {
         connect(tape)
         if (!tape.element || tape.failed) continue
         clearTimeout(tape.fade)
         tape.fade = 0
-        changeGain(tape.gain, amount)
-        if (tape.element.paused && !tape.starting) {
-          tape.starting = true
-          tape.element
-            .play()
-            .catch(() => {
-              tape.failed = true
-            })
-            .finally(() => {
-              tape.starting = false
-              if (tape.failed && enabled && index === Math.round(Number(tuner.value) / 100)) {
-                $('stationName').textContent = roman[i] + ' · ' + copy('radio.fault')
-              }
-            })
+        play(tape)
+        if (!tape.element.seeking && tape.element.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+          music = amount
         }
-      } else if (tape.element && !tape.element.paused) {
+        changeGain(tape.gain, music)
+      } else if (tape.element) {
         changeGain(tape.gain, 0)
-        if (!tape.fade)
+        if (!tape.element.paused && !tape.fade)
           tape.fade = setTimeout(() => {
             tape.element.pause()
             tape.fade = 0
@@ -112,7 +127,7 @@ export function receiver() {
       }
     }
     const hasTape = Boolean(tapes[index].url && !tapes[index].failed)
-    changeGain(noiseGain, enabled ? 0.2 * (1 - amount * (hasTape ? 0.97 : 0.68)) : 0)
+    changeGain(noiseGain, enabled ? 0.2 * (1 - music * 0.97) : 0)
     if (enabled && amount > 0.72 && !hasTape) {
       $('stationName').textContent += ' · ' + copy(tapes[index].failed ? 'radio.fault' : 'radio.silent')
     }

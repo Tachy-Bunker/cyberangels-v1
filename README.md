@@ -6,12 +6,12 @@ Start with the [roadmap](docs/ROADMAP.md), [design principles](docs/DESIGN.md), 
 
 ## Local build
 
-Use Node 22.12 or newer, npm, PHP 8.2+ with PDO SQLite, and Chrome or Chromium for tests. The Windows build uses the installed .NET Framework 4 compiler and Edge. No Docker or external service is needed to rehearse.
+Use Node 22.12 or newer, npm, PHP 8.2+ with its CGI executable and PDO SQLite, and Chrome or Chromium for tests. The Windows build uses the installed .NET Framework 4 compiler and Edge. No Docker or external service is needed to rehearse.
 
 ```powershell
 npm ci
 npm test
-npm start
+npm run rehearsal
 ```
 
 Open [the local warrant](http://127.0.0.1:8787/) or [the operator desk](http://127.0.0.1:8787/hellnet/). The first start writes four private rehearsal keys to `tmp/local/operator-keys.json`. Copy the relevant value into the sign-in form. The local worker captures HTML in `tmp/local/outbox/` every five seconds. It never uses the production database or sends mail. Stop it with Ctrl+C. If Chrome is installed at a custom path, set the CHROME environment variable to its executable before running tests.
@@ -33,6 +33,6 @@ The only two typefaces in the products are Firebunker and VT323. The three other
 
 ## Release boundaries
 
-The private **main** branch carries both applications. The **hostinger** branch contains the allowlisted deployment tree. After testing a source change, commit main, run `npm run branch:hostinger`, inspect `git ls-tree -r --name-only hostinger`, then push the release branch when ready. The script creates a local Git commit from the public ZIP without switching checkouts or changing your source index.
+The private **main** branch carries both applications and the managed Node deployment. The build command is `npm run build` and the entry file is `scripts/local.mjs`, also used by `npm start`. It listens on the hosting port and serves `dist/public`. The **hostinger** branch carries the separate PHP website package. Run `npm run branch:hostinger` to update that branch from the tested public ZIP without switching checkouts or changing the source index.
 
 Use [the operating guide](docs/OPERATIONS.md) before the first deployment. No credentials, real subscribers, booking records, release vault or captures belong in the public deployment. Treat exported .hellnet files as private. Publication, artist signoff and production email checks remain separate steps.

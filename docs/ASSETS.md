@@ -32,7 +32,16 @@ Run node scripts/porch-composite.mjs to rebuild the final wide and portrait WebP
 
 For another production pass, shoot the monitor, keyboard and tabletop from a consistent eye position and a single warm source from the street side. A practical set photo can replace the illustrated props in the base plates. Keep dates and case copy out of the picture and retain the keyboard and radio face positions so their controls line up. Use a dark paper cutout as a reference mask for the four figures and follow their feet when rebuilding the shadows.
 
-Music files are supplied by the collective. Use approved stream excerpts and retain the source files separately. An empty binding is intentional while awaiting a track.
+## Radio masters
+
+The four artist-supplied station files in `extras/` are working inputs. Run `node scripts/master-radio.mjs` with FFmpeg on the path to rebuild the streaming copies. The script applies a loudness-matching gain and a peak limiter, then measures the decoded 128 kb/s Opus copies. The website and Hellnet Website template reference the streaming copies.
+
+| Station | Public stream | Integrated loudness | True peak |
+| --- | --- | ---: | ---: |
+| I · zombyKlr | media/radio/zomby.opus | −11.0 LUFS | −3.1 dBTP |
+| II · Tachy Bunker | media/radio/tachy.opus | −11.1 LUFS | −1.2 dBTP |
+| III · HYSTEN | media/radio/hysten.opus | −11.2 LUFS | −1.7 dBTP |
+| IV · DuskDriver.xo | media/radio/dusk.opus | −11.2 LUFS | −1.1 dBTP |
 
 
 ## Floating warrant

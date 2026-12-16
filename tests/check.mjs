@@ -5,10 +5,11 @@ import { pathToFileURL } from 'node:url'
 import { strict as assert } from 'node:assert'
 import { once } from 'node:events'
 import { createServer } from 'node:net'
+import { spawn } from 'node:child_process'
 import JSZip from 'jszip'
 import jsQR from 'jsqr'
 import sharp from 'sharp'
-import { run, serve } from '../scripts/php.mjs'
+import { cgiConfig, run } from '../scripts/php.mjs'
 
 fs.mkdirSync('tmp', { recursive: true })
 const base = fs.mkdtempSync(resolve('tmp/check-'))
@@ -23,7 +24,10 @@ const free = createServer().listen(0, '127.0.0.1')
 await once(free, 'listening')
 const port = free.address().port
 await new Promise((r) => free.close(r))
-const child = serve(home, port)
+const child = spawn(process.execPath, ['scripts/local.mjs'], {
+  env: { ...process.env, ...cgiConfig(home), PORT: String(port), HELLNET_HOME: home },
+  stdio: ['ignore', 'inherit', 'inherit'],
+})
 const baseURL = 'http://127.0.0.1:' + port + '/'
 const api = (action, body, key = '') =>
   fetch(baseURL + 'api.php?action=' + action, {
@@ -112,6 +116,20 @@ try {
     await el(k).click()
     await (await event).saveAs('tmp/' + file)
   }
+  const radioBindings = JSON.parse(fs.readFileSync('apps/site/site.json')).artists.map((a) => a.audio)
+  const partialAudio = await fetch(baseURL + radioBindings[0], { headers: { Range: 'bytes=0-2047' } })
+  assert.equal(partialAudio.status, 206)
+  assert.equal((await partialAudio.arrayBuffer()).byteLength, 2048)
+  await page.addInitScript(() => {
+    const createSource = AudioContext.prototype.createMediaElementSource
+    window.radioTapes = []
+    AudioContext.prototype.createMediaElementSource = function (tape) {
+      const state = { tape, firstSeek: null }
+      tape.addEventListener('seeked', () => (state.firstSeek ??= tape.currentTime))
+      window.radioTapes.push(state)
+      return createSource.call(this, tape)
+    }
+  })
   await page.goto(baseURL)
   await el('sightings').click()
   await el('dates').getByText('Test City', { exact: false }).waitFor()
@@ -123,8 +141,41 @@ try {
   await el('tuner').focus()
   await page.keyboard.press('ArrowRight')
   assert.equal(await el('power').getAttribute('aria-pressed'), 'true')
+  for (const [station, path] of radioBindings.entries()) {
+    if (station > 0) {
+      await el('tuner').evaluate((input, value) => {
+        input.value = value
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }, station * 100)
+    }
+    await page.waitForFunction(
+      (i) => {
+        const state = window.radioTapes[i]
+        return state?.firstSeek !== null && state?.tape.readyState >= 3 && !state.tape.paused
+      },
+      station,
+      { timeout: 10000 }
+    )
+    const settings = await page.evaluate((i) => {
+      const { tape, firstSeek } = window.radioTapes[i]
+      return { src: tape.currentSrc, loop: tape.loop, firstSeek, duration: tape.duration }
+    }, station)
+    assert.equal(settings.src, baseURL + path)
+    assert(settings.loop && settings.firstSeek >= 0 && settings.firstSeek < settings.duration)
+  }
+  const offsets = await page.evaluate(() => window.radioTapes.map(({ firstSeek }) => firstSeek))
+  assert.equal(new Set(offsets).size, 4)
+  await page.evaluate(() => {
+    const { tape } = window.radioTapes.at(-1)
+    tape.currentTime = tape.duration - 0.1
+  })
+  await page.waitForFunction(() => {
+    const { tape } = window.radioTapes.at(-1)
+    return !tape.seeking && tape.currentTime < 1
+  })
   await el('power').click()
   assert.equal(await el('power').getAttribute('aria-pressed'), 'false')
+  await page.waitForFunction(() => window.radioTapes.every(({ tape }) => tape.paused))
   await el('evidence').click()
   await el('next').click()
   await el('close').click()
@@ -440,6 +491,23 @@ try {
   await el('width').fill('640')
   await el('height').fill('480')
   await el('height').blur()
+  await el('mark').selectOption({ label: 'CyberAngels' })
+  await el('motion').selectOption({ label: 'Still' })
+  await el('seconds').fill('2')
+  await el('play').click()
+  await page.getByRole('button', { name: 'Stop', exact: true }).waitFor()
+  const sealPixels = () =>
+    el('canvas').evaluate((canvas) => {
+      const top = Math.floor(canvas.height * 0.062)
+      const height = Math.ceil(Math.min(canvas.width, canvas.height) * 0.02)
+      const ctx = canvas.getContext('2d')
+      return Array.from(ctx.getImageData(0, top, canvas.width, height).data)
+    })
+  await page.waitForTimeout(100)
+  const firstFrame = await sealPixels()
+  await page.waitForTimeout(300)
+  assert.notDeepEqual(await sealPixels(), firstFrame, 'The halo dots should move over a still background')
+  await el('play').click()
   const wav = Buffer.alloc(44144)
   wav.write('RIFF')
   wav.writeUInt32LE(wav.length - 8, 4)

@@ -8,6 +8,7 @@ import dusk from '../../media/artist/dusk.webp'
 import hysten from '../../media/artist/hysten.webp'
 import tachy from '../../media/artist/tachy.webp'
 import stamp from '../../brand/cyberangels.svg'
+import rotary from '../../brand/cyberangels-core.svg'
 import sin from '../../brand/sinners.svg'
 import tales from '../../brand/tales.svg'
 
@@ -51,17 +52,45 @@ export function release() {
 }
 export async function resources(p, assets) {
   const src = stock[p.bg] || assets[p.bg] || road
-  const [bg, mark, word] = await Promise.all([
+  const [bg, mark, word, halo] = await Promise.all([
     load(src),
     load(p.mark === 'Sinners' ? sin : stamp),
     load(tales),
+    p.mark === 'CyberAngels' ? load(rotary) : null,
     ...['Fire', 'VT323'].map((f) => document.fonts.load('36px ' + f)),
   ])
-  return { bg, mark, word }
+  return { bg, mark, word, halo }
 }
-export function draw(canvas, p, { bg, mark, word }, progress = 0) {
+
+function drawSeal(ctx, mark, halo, center, top, height, time) {
+  const width = (height * mark.naturalWidth) / mark.naturalHeight
+  const left = center - width / 2
+  if (!halo || time === null) {
+    ctx.drawImage(mark, left, top, width, height)
+    return
+  }
+  ctx.drawImage(halo, left, top, width, height)
+  ctx.save()
+  ctx.translate(left, top)
+  ctx.scale(width / halo.naturalWidth, height / halo.naturalHeight)
+  const turn = (time / 1.5) * 2 * Math.PI
+  for (const [phase, radius, color] of [
+    [0.65, 2.2, '#ffc2d0'],
+    [1.15, 1.8, '#ff728e'],
+  ]) {
+    const angle = turn + phase
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(60 + 17 * Math.cos(angle), 12 + 2.6 * Math.sin(angle), radius, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.restore()
+}
+
+export function draw(canvas, p, { bg, mark, word, halo }, frame = null) {
   const ctx = canvas.getContext('2d')
   if (!ctx) throw Error('This canvas size is unsupported on this device.')
+  const progress = frame ?? 0
   const w = canvas.width,
     h = canvas.height,
     s = Math.min(w, h),
@@ -127,11 +156,8 @@ export function draw(canvas, p, { bg, mark, word }, progress = 0) {
   ctx.strokeStyle = '#e7d4b481'
   ctx.lineWidth = Math.max(1, s / 650)
   ctx.strokeRect(b, b, w - b * 2, h - b * 2)
-  if (p.mark !== 'None') {
-    const mh = s * 0.061,
-      mw = (mh * mark.naturalWidth) / mark.naturalHeight
-    ctx.drawImage(mark, center - mw / 2, h * 0.062, mw, mh)
-  }
+  if (p.mark !== 'None')
+    drawSeal(ctx, mark, halo, center, h * 0.062, s * 0.061, frame === null ? null : frame * p.seconds)
   const lines = p.headline.split('\n').slice(0, 4)
   const titleH = (h * (wide ? 0.35 : 0.245) * p.scale) / 100
   const size = Math.min(titleH / lines.length, s * 0.195)

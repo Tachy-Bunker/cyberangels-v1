@@ -365,6 +365,14 @@ body {
     #3e112b 97%
   );
 }
+.window-sigil {
+  position: absolute;
+  inset: clamp(12px, 1.6cqw, 28px) auto auto clamp(12px, 1.6cqw, 28px);
+  width: clamp(36px, 4.8cqw, 76px);
+  opacity: 0.86;
+  filter: drop-shadow(0 0 7px #b0449a) drop-shadow(0 1px 5px #0e0411);
+  pointer-events: none;
+}
 .window-cut {
   position: absolute;
   inset: 0;

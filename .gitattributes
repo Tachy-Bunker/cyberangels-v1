@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.mp4 binary
+*.opus binary
 *.webp binary
 *.png binary
 *.ttf binary

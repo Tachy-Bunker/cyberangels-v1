@@ -326,7 +326,7 @@ function design() {
     group(
       '04 / Motion',
       grid(
-        select('motion', 'Animation', p.motion, ['Push in', 'Scan', 'Still']),
+        select('motion', 'Background animation', p.motion, ['Push in', 'Scan', 'Still']),
         input('seconds', 'Seconds', p.seconds, 'number', 'min="1" max="60"')
       ),
       input(

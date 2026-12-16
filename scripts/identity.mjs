@@ -2,6 +2,12 @@ import fs from 'node:fs'
 import opentype from 'opentype.js'
 import sharp from 'sharp'
 
+const rotaryHalo = fs.readFileSync('brand/cyberangels-core.svg', 'utf8')
+fs.writeFileSync(
+  'brand/cyberangels.svg',
+  rotaryHalo.replace('</svg>', '  <circle cx="73" cy="18" r="2"/>\n  <circle cx="67" cy="18" r="2"/>\n</svg>')
+)
+
 function lettering(file, font, label, tracking, color, italic = 0) {
   let x = 0,
     paths = []

@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 72" fill="#ff492b">
-<title>CyberAngels · the watching eye</title>
-<g id="wing"><path d="M0 10 51 24l-10 7L10 21zM15 27l23 8 7 9-21-9zM30 42l18 6 8 11-18-10z"/></g><use href="#wing" transform="translate(124 0) scale(-1 1)"/>
-<path d="m62 18 23 17-23 35-23-35zm0 9L46 36l16 11 16-11z" fill-rule="evenodd"/>
-<circle cx="62" cy="36" r="6.4"/><ellipse cx="62" cy="9" rx="22" ry="5.6" fill="none" stroke="#ff492b" stroke-width="3.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 6 120 90" fill="#ff5e7d">
+  <title>CyberAngels · Rotary halo</title>
+  <ellipse cx="60" cy="18" rx="25" ry="6" fill="none" stroke="#ff5e7d" stroke-width="4"/>
+  <path d="M4 32 19 34 30 44 44 45 47 54 25 52 15 43 4 41Z M11 48 22 54 27 62 47 64 49 74 22 70 15 60 11 59Z"/>
+  <g transform="translate(120 0) scale(-1 1)">
+    <path d="M4 32 19 34 30 44 44 45 47 54 25 52 15 43 4 41Z M11 48 22 54 27 62 47 64 49 74 22 70 15 60 11 59Z"/>
+  </g>
+  <path d="M60 34 77 46 79 60 72 77 60 91 48 77 41 60 43 46Z M48 54 60 47 72 54 60 62Z" fill-rule="evenodd"/>
+  <circle cx="60" cy="54" r="3.5"/>
+  <circle cx="73" cy="18" r="2"/>
+  <circle cx="67" cy="18" r="2"/>
+</svg>

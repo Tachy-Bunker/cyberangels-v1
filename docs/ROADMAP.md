@@ -1,12 +1,12 @@
 # Tales of the Dark Sinners · working roadmap
 
-Updated 15 December 2026. One private source project, two release rhythms. The public notice board at cyberangels.run can change slowly. The four artists should be able to make a post, log a venue reply or add a chapter in Hellnet without rebuilding that site.
+Updated 16 December 2026. One private source project, two release rhythms. The public notice board at cyberangels.run can change slowly. The four artists should be able to make a post, log a venue reply or add a chapter in Hellnet without rebuilding that site.
 
 ## Decisions and open questions
 
 - The live bill is zombyKlr, DuskDriver.xo, HYSTEN and Tachy Bunker. Preserve spelling. Treat the extra collaborator in the June planning file as historical until the collective says otherwise.
 - **Hell’s Most Wanted** is the campaign. **Tales of the Dark Sinners** is the act. **CyberAngels** issue the notices. **CyberAngel Hellnet** is the private studio. English leads. Keep useful French copy for local promoters.
-- Hostinger shared hosting, HTTPS, PHP and SQLite with a scheduled worker. No VPS dependency. The existing Exomusica site is a separate Docker deployment and remains untouched.
+- Hostinger managed Node deployment with HTTPS, PHP CGI and SQLite with a scheduled worker. The separate deployment branch also supports a conventional PHP website. No VPS dependency. The existing Exomusica site is a separate Docker deployment.
 - The booking address is darksynth@cyberangels.run. Keep passwords, consent records, private working files and subscribers outside Git and outside the web root. No public admin keys.
 - Use the Lyon leap-day date only as an example. No real shows, ticket links, fees, durations or subscriber counts are known.
 - Proposed story chapters and logo proofs need the four artists’ approval. Confirm the use of the Karakht adaptation, individual photo credits, clip/audio clearance and Firebunker embedding rights before release.
@@ -27,6 +27,9 @@ Updated 15 December 2026. One private source project, two release rhythms. The p
 
 - [x] Review the western posters, smoke typography, Firebunker, four CRT loops, title and promo cuts, group photographs, press selects and production notes.
 - [x] Draw paired marks, publish a size proof, write the English copy bank and reconcile the stage notes.
+- [x] Prepare twelve CyberAngels and twelve Dark Sinners concepts with symbol and wordmark SVGs. [Compare the logo studies](../brand/choices.html).
+- [x] Refine CA-01 and CA-02 with floating halos, and expand DS-01, DS-04 and DS-12 with three optional four-artist layouts. [Compare the refined shortlist](../brand/refinements.html).
+- [x] Apply CA-19 Rotary halo and DS-19 Four outlaws to the warrant, hunter card and Hellnet artwork.
 - [ ] Have each artist check their bio, credits and preferred portrait. Decide whether 2333 belongs in the story.
 
 ### 02 · Public case file
@@ -50,8 +53,7 @@ Updated 15 December 2026. One private source project, two release rhythms. The p
 - [x] Set warrant No. DCLXVI and a fictional bounty of DCLXVI Cinders. Add the minted flame, hunter card download, and booking and signup links.
 - [x] Add rotating dispatches, drag tuning, CRT portraits, thirty-message history and direct links. Remove public account tags and replace the report action with text copy. Assign Guest numbers on first post.
 - [x] Add the Website editor, full JSON template and attached media export.
-- [ ] Select the patrol concept and final four-artist mark from the identity studies.
-- [ ] Choose and clear the four tracks. Bind one per artist, test from the staging origin and review stream levels during a rehearsal.
+- [ ] Choose the patrol’s appearance from the lore concepts.
 - [x] Shift the palette from orange to charcoal, bone and deep red. Angle both devices, rebuild the application and contact slips, and break up the button outlines.
 
 ### Floating warrant revision
@@ -60,11 +62,13 @@ Updated 15 December 2026. One private source project, two release rhythms. The p
 - [x] Frame the original band photo in a torn window over a burning ghost town. Increase red flames, heavy fog and magenta neon. Use the same light on the paper, CRT preview and dialog borders.
 - [x] Turn Karakht’s photos into clickable Evidence prints. Build a larger parabolic radio with brighter controls and power-on through tuning.
 - [x] Remove public reel, case and report links and chat commands. Place RSS beside the newsletter titles and keep the composer clear above the sender.
-- [ ] Bind the four approved radio tracks and listen on the staging domain.
+- [x] Master and bind the four artist-supplied radio tracks. Seed independent random offsets and keep each station on a loop.
+- [ ] Listen to the four public streams together during a rehearsal.
 
 ### 03 · Working studio
 
 - [x] Windows build and portable workspace. Custom formats, multi-page artwork, photo, soundtrack and video import, motion, still and clip export.
+- [x] Animate the CA-19 halo dots in motion previews, WebM clips and full movies.
 - [x] Search Markdown lore, reuse lines, compose newsletter designs, log social posts, track bookings and manage confirmed shows.
 - [x] Shared access for four operators, revision checks and queue reporting. Keep full-size working media portable.
 - [ ] Test handoffs on macOS, Linux and Android. Evaluate native packaging, collaborative media storage and an MP4 render path after sample projects.
@@ -75,7 +79,8 @@ Updated 15 December 2026. One private source project, two release rhythms. The p
 - [ ] Verify Hostinger plan, PHP extensions and cron. Rehearse on a private staging copy with four separate accounts. Check mail authentication, sender identity and data handling with the owner.
 - [ ] Test delivery to controlled inboxes only after approval. Verify unsubscribe and recovery from backups. Finalize the privacy notice and retention plan.
 - [x] Select the private Tachy-Bunker repository and a dedicated hostinger deployment branch.
-- [ ] Connect Hostinger, verify HTTPS and switch on live mail after rehearsal. Log first real booking, release and subscriber journey.
+- [x] Connect Hostinger to GitHub auto-deploy and give the configured Node entry point a production listener.
+- [ ] Confirm the public release and persistent PHP workspace on Hostinger. Switch on live mail after rehearsal. Log first real booking, release and subscriber journey.
 
 ## Each campaign
 

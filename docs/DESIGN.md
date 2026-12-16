@@ -12,7 +12,7 @@ The CyberAngels offer DCLXVI Cinders. Each Cinder buys one minute off a sentence
 
 ## Hell Police Minitel
 
-The keyboard opens two rooms. Returning to the scene leaves the latest chat on the CRT in pink-red phosphor. Only the screen uses scan lines. The larger radio has a dish, a bright power control and a wide tuning handle. The first deliberate tuning move switches the receiver on. Between stations, interference covers the transition and the visible portrait changes. Motion settings suppress decorative sparks and scan motion.
+The keyboard opens two rooms. Returning to the scene leaves the latest chat on the CRT in pink-red phosphor. Only the screen uses scan lines. The larger radio has a dish, a bright power control and a wide tuning handle. Power or the first deliberate tuning move switches the receiver on. Four stations start at independent random offsets on each visit and keep their positions in the loop while the listener tunes away. Between stations, interference covers the transition and the visible portrait changes. Motion settings suppress decorative sparks and scan motion.
 
 Visitors can post immediately under an assigned Guest number. A named account is optional. Reading, show and music lookups require no account. A recruit can open or copy a transmission without disclosing any account tag. Chat, channels and individual messages can be opened through the URL fragment. The quiet composer shows autocomplete or command results underneath when there is something to display. The underlined RSS link sits with the newsletter title.
 
@@ -26,9 +26,9 @@ The missing reel, report and clue text are archived for a possible future campai
 
 ## The two signatures
 
-**CyberAngels** speaks in measured, official English. Its emblem is a wide angular pair of wings folded round a single watching eye and a detached halo. The poster and card use the seal like an issuer’s stamp. Keep a halo’s width clear around it. VT323 leans forward in the wordmark.
+**CyberAngels** speaks in measured, official English. CA-19 puts cable wings around a single watching eye below a detached oval halo. The poster and card use the seal like an issuer’s stamp. Two dots orbit inside the halo on motion posts. Keep a halo’s width clear around it. VT323 leans forward in the wordmark.
 
-**Tales of the Dark Sinners** appears as the name on the warrant. Firebunker’s cut terminals are the recognisable handwriting. Give the name room and keep its lowercase shapes. A separate four-pronged brand converges into a single descending point, one stroke per performer. Use it as the seal on artwork and at the end of the notice. Both signs must read in one ink before adding motion.
+**Tales of the Dark Sinners** appears as the name on the warrant. Firebunker’s cut terminals are the recognisable handwriting. Give the name room and keep its lowercase shapes. DS-19 groups four outlaws in one emblem, with one silhouette for each performer. Use it as the seal on artwork and inside the warrant window. Both signs must read in one ink before adding motion.
 
 ## Print, photography and motion
 
