@@ -203,7 +203,7 @@
       "position": "46%",
       "portrait": "media/artist/zomby.webp",
       "clip": "media/artist/zomby.mp4",
-      "audio": ""
+      "audio": "media/radio/zomby.opus"
     },
     {
       "id": "tachy",
@@ -215,7 +215,7 @@
       "position": "26%",
       "portrait": "media/artist/tachy.webp",
       "clip": "media/artist/tachy.mp4",
-      "audio": ""
+      "audio": "media/radio/tachy.opus"
     },
     {
       "id": "hysten",
@@ -227,7 +227,7 @@
       "position": "63%",
       "portrait": "media/artist/hysten.webp",
       "clip": "media/artist/hysten.mp4",
-      "audio": ""
+      "audio": "media/radio/hysten.opus"
     },
     {
       "id": "dusk",
@@ -239,7 +239,7 @@
       "position": "39%",
       "portrait": "media/artist/dusk.webp",
       "clip": "media/artist/dusk.mp4",
-      "audio": ""
+      "audio": "media/radio/dusk.opus"
     }
   ]
 }
