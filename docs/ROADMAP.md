@@ -80,7 +80,9 @@ Updated 16 December 2026. One private source project, two release rhythms. The p
 - [ ] Test delivery to controlled inboxes only after approval. Verify unsubscribe and recovery from backups. Finalize the privacy notice and retention plan.
 - [x] Select the private Tachy-Bunker repository and a dedicated hostinger deployment branch.
 - [x] Connect Hostinger to GitHub auto-deploy and give the configured Node entry point a production listener.
-- [ ] Confirm the public release and persistent PHP workspace on Hostinger. Switch on live mail after rehearsal. Log first real booking, release and subscriber journey.
+- [x] Verify the live warrant, four seekable radio streams, calendar, RSS and Hellnet sign-in on Hostinger.
+- [ ] Configure the persistent PHP workspace on Hostinger. The live team API reports that its workspace has not been configured.
+- [ ] Switch on live mail after rehearsal. Log first real booking, release and subscriber journey.
 
 ## Each campaign
 
